@@ -29,13 +29,12 @@ Open <http://127.0.0.1:8770/>. Use `?view=home`, `?d=YYYY-MM-DD` and `?lang=fr|e
 French strings are the keys. The 3D page translates at runtime from its `i18n` JSON block; the
 homepage EN/ES files are generated. A string missing from a dictionary falls back to French.
 
-## Regeneration scripts — to bring into the repository
+## Regeneration scripts
 
-The data and page generators were written during the design sessions and are **not yet in this
-repository**: terrain and bathymetry preparation, commune and built-up rasters, engraving
-(`gravure.py`), homepage builder, i18n collection/apply, page patches. Until they are copied
-under `tools/`, regenerating the engraving, the EN/ES homepages or the embedded data is not
-reproducible. Edit the HTML directly for small changes.
+The data and page generators are in [`tools/`](../tools/README.md): terrain and bathymetry
+preparation, commune and built-up rasters, engraving, homepage builder, i18n, page passes.
+They are one-off passes, not a build: page patches are not idempotent and raw downloads are not
+versioned. Edit the HTML directly for small changes.
 
 ## Testing
 
