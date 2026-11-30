@@ -1,0 +1,402 @@
+0|=
+1|Reconstrucción 3D documentada de la crisis freática de la Soufrière de Guadalupe (1975–1977).
+2|<a class="home" href="index.html" title="Volver a la página de inicio">Inicio</a> · Guadalupe
+3|=
+4|Una crisis freática: vapor, cenizas y bloques de roca antigua. Ninguna colada de lava.
+5|Puntos de vista
+6|El volcán
+7|Sur de Basse-Terre
+8|El archipiélago
+9|Datos medidos
+10|Sismos por mes · OVSG-IPGP
+11|este mes
+12|acumulado desde nov. de 1975
+13|sismos / día (media)
+14|explosiones fechadas mostradas
+15|Población
+16|Habitantes en el lugar
+17|El IPGP registra 26 explosiones freáticas mayores; algunas fechas corresponden a emisiones menores.
+18|Habitantes por municipio
+19|Cerrar el panel de habitantes
+20|Habitantes por municipio · INSEE
+21|Cifra: último censo conocido en la fecha mostrada (1974). Curva: censos de 1961 a 1990; la parte posterior a la línea aún no se conocía.
+22|<span class="c" style="background:var(--evac)"></span>evacuada <span class="c" style="background:#f0b27a;margin-left:6px"></span>retorno parcial <span class="c" style="background:#5fc3b0;margin-left:6px"></span>acogida (encuesta)<br>Curva: censos 1961–1990, línea = fecha mostrada. Haz clic en un municipio para situarlo.
+23|Navegación por el mapa
+24|Acercar (rueda o pellizco)
+25|Acercar
+26|Alejar
+27|Arrastrar desplaza el mapa. Actívalo para que arrastrar haga girar la vista.
+28|Arrastrar: desplazar · clic derecho o ⟳: girar · rueda: zoom
+29|Contraer o desplegar el texto
+30|Reproducir
+31|Evento anterior
+32|Pausa
+33|Evento siguiente
+34|Cronología
+35|Velocidad de reproducción
+36|Velocidad
+37|Cámara guiada (arrastra para retomar el control)
+38|Cámara guiada
+39|Comparar la edificación estimada de 1976 con la actual
+40|Edificios: 1976
+41|Habitantes por municipio (censos del INSEE)
+42|Habitantes
+43|Fuentes y aproximaciones
+44|Fuentes
+45|Cerrar
+46|Cada fecha, cifra y lugar mostrado procede de las fuentes siguientes. Cuando dos fuentes discrepan, los dos valores se indican en la leyenda. Lo que corresponde a la interpretación visual se enumera aparte.
+47|Aproximaciones artísticas
+48|<b>Relieve real, estado actual</b>: modelo digital del terreno IGN RGE ALTI®, con unos 8 m de resolución en los 4 × 4 km alrededor de la cima y unos 48 m en el resto, sin exageración vertical. Describe el relieve actual, no el de 1976: el domo ha cambiado poco, pero figuran en él el derrumbe de un flanco del piton Tarade (sismo de Les Saintes, 2004) y algunos retoques de la cima. Los fondos marinos, ausentes de los datos, son sintéticos.
+49|<b>Mar</b>: los fondos proceden del modelo batimétrico EMODnet (unos 115 m de resolución), limitados a 450 m de profundidad en la malla; el color del agua sigue esa profundidad real. La línea de costa sigue siendo la del relieve IGN. El oleaje es esquemático: viene del este como los alisios dominantes y se debilita al abrigo de las islas y en las lagunas; su altura, la espuma de la orilla y los reflejos no están medidos. El estado real del mar en 1976 no está documentado aquí.
+50|<b>Archipiélago</b>: Grande-Terre, el norte de Basse-Terre, Les Saintes, Marie-Galante y La Désirade proceden del mismo MDT IGN RGE ALTI®, remuestreado a unos 150 m (0,5 m de precisión vertical). La edificación de 1976 se estima allí con el mismo método que en el sur (BD TOPO, cuadrícula de 100 m). Saint-Martin y Saint-Barthélemy, adscritos al departamento en 1976, quedan fuera de campo.
+51|<b>Regímenes de evacuación por municipio</b>: fechas y textos de la tesis de J. de Vanssay. La intensidad del tono naranja (evacuada, acceso de día, noche previa declaración) es una escala visual, no una proporción de habitantes. Las flechas hacia la región de Pointe-à-Pitre y el norte de Basse-Terre son esquemáticas: siguen los grandes ejes viarios actuales.
+52|<b>Lugares</b>: pueblos, cimas, cráteres, ríos y carreteras proceden de OpenStreetMap, con la red viaria actual. La Savane à Mulets está situada en el extremo de la D11, a 1 137 m en el MDT.
+53|<b>Bocas y fracturas en el domo</b>: Gouffre Tarissan, Cratère Sud, Gouffre Dupuy, Fente du Nord, Gouffre 56 y Faille du 30 août están situados en su posición de OpenStreetMap. El trazado de la fractura SE de 1956, reabierta el 8 de julio, pasa por el Gouffre 56; el de la Faille du 30 août une el Cratère Sud con el objeto OSM del mismo nombre. Estos dos trazados y la fractura NO del 16 de agosto siguen siendo aproximados. Las fracturas se dibujan más anchas que en la realidad para que sigan siendo visibles.
+54|<b>Alturas de penacho</b>: solo están documentadas algunas alturas (≈300 m el 8 de julio, 100–200 m el 26 de agosto, 2 000 m de altitud el 31 de agosto, ≈3 500 m el 22 de septiembre, 1 000–1 500 m el 2 de octubre, 1 000 m el 6 de noviembre). Los demás penachos tienen una altura indicativa, señalada como «no documentada» en la leyenda. En cuanto a los 3 500 m del 22 de septiembre, no se sabe si se trata de una altitud o de una altura por encima de la boca: la escena adopta la altitud, la hipótesis más prudente.
+55|<b>Dirección de las cenizas</b>: deducida de las localidades afectadas citadas por las fuentes (Basse-Terre, Baillif, Capesterre, Gourbeyre…). Para el 12 de agosto y el 2 de octubre, la dirección no está documentada: se adopta el oeste de los alisios dominantes.
+56|<b>Depósitos de cenizas en el suelo</b>: su forma (lóbulos alargados a sotavento) y su lenta desaparición tras la crisis son esquemáticas. Solo están medidos los espesores puntuales citados en las leyendas.
+57|<b>Bloques</b>: mostrados como puntos oscuros mucho más grandes que en la realidad. Se respetan los alcances documentados (400 m, unos 700 m hacia la Savane à Mulets, 1 km el 29 de enero). El del 8 de julio es indicativo.
+58|<b>Coladas de barro</b>: siguen el cauce real de los ríos (OSM). Solo está documentada la extensión del 8 de julio (3,5 km en el Grand Carbet); las demás se trazan a lo largo de 1 a 2,5 km. La anchura está exagerada.
+59|<b>Zona evacuada</b>: representada municipio por municipio, según los límites municipales. Los siete municipios citados por el Ayuntamiento de Trois-Rivières y las Éditions de la Sorbonne (Vieux-Habitants, Baillif, Basse-Terre, Saint-Claude, Gourbeyre, Trois-Rivières, Capesterre-Belle-Eau) están coloreados por completo, a falta de un contorno más preciso: no se distinguen las alturas deshabitadas ni los caseríos que eventualmente se mantuvieron. Vieux-Fort se muestra evacuada el 17 de agosto, como escriben el Smithsonian y el IPGP, con la mención «¿evacuada?»: otras fuentes dicen que no lo fue. Saint-Claude (Matouba, Papaye) es evacuada a partir del 12 de agosto y es la última en regresar. Los flujos de salida y de retorno por las carreteras son simbólicos.
+60|<b>Municipios de 1976</b>: límites IGN ADMIN EXPRESS actuales. Ningún municipio de la zona ha sido creado, fusionado o dividido desde entonces (Code officiel géographique del INSEE); no se excluyen pequeñas rectificaciones de límites. Único cambio: Capesterre-de-Guadeloupe pasa a ser Capesterre-Belle-Eau el 4 de junio de 1976, y la etiqueta cambia en esa fecha. Las poblaciones mostradas son las del censo de 1974.
+61|<b>Edificación de 1976 (estimación)</b>: calculada a partir de los 91 494 edificios actuales de la BD TOPO® IGN y de su fecha de aparición (procedente de los ficheros catastrales). 11 035 están fechados antes de 1977, 19 245 después; 61 180 (67 %) no están fechados. Estos últimos se reparten según la proporción de edificación antigua entre los edificios fechados del entorno (radio ≈ 400 m, luego 1,5 km). Resultado: unos 2,4 km² de superficie edificada hacia 1976, frente a 7,0 km² hoy. Es un orden de magnitud. Es coherente con la fotografía aérea IGN de los años 1950, pero no la reproduce. Los edificios destruidos desde 1976 faltan forzosamente. El pico de fechas en 1976 en los ficheros catastrales (3 150 edificios) hace pensar que ese año sirve a veces de fecha por defecto. El botón «Edificios» muestra la superficie edificada actual a título comparativo. Las luces nocturnas siguen la edificación estimada de 1976.
+62|<b>Fumarolas</b>: su intensidad a lo largo del tiempo es cualitativa. Sigue las fechas de activación citadas: 8 de julio, 25 de julio, 22 y 30 de agosto.
+63|<b>Iluminación</b>: la hora del día sigue la hora documentada de cada evento (noche el 14 de septiembre, el 30 de octubre y el 29 de enero). Las nubes, la bruma, las luces de los pueblos y el temblor de cámara (proporcional al número mensual de sismos) son decisiones de ambientación.
+64|<b>El tiempo está comprimido</b>: la reproducción se ralentiza en cada evento. La duración de un penacho en pantalla no es su duración real.
+65|J. de Vanssay de Blavous (1979), tesis, CUAG, sobre la evacuación de 1976: cronología día a día (France-Antilles, FR3, prefectura), regímenes de estancia por municipio, efectivos de los centros de alojamiento, encuesta a 392 hogares: <a href="https://www.ipgp.fr/~beaudu/soufriere/doc/1979_deVanssay_these.pdf" target="_blank" rel="noopener">ipgp.fr/~beaudu/soufriere/doc/1979_deVanssay_these.pdf</a>
+66|INSEE — censos de 1967, 1974 y 1982 (poblaciones legales históricas; valores de 1974 leídos en Wikipedia, Module:Données/&lt;commune&gt;/évolution population, fuente INSEE HIST_POP_COM, cotejados con el fichero INSEE base-pop-historiques-1876-2023 para 1982); Code officiel géographique, fichero de movimientos de municipios
+67|IGN — ADMIN EXPRESS COG (límites y cabeceras de municipios) y BD TOPO® (edificios, fecha de aparición), Géoplateforme, consultados en noviembre de 2026, Licence Ouverte Etalab 2.0
+68|Ville de Trois-Rivières, «Risques naturels, le volcan de la Soufrière»: más de 73 000 evacuados «de Vieux-Habitants a Capesterre», Vieux-Fort autorizada a quedarse
+69|Éditions de la Sorbonne, <i>Ressources mondialisées</i>, capítulo «La Soufrière de Guadeloupe : patrimonialisations d’un géosymbole»: siete municipios evacuados
+70|EMODnet Bathymetry Consortium — modelo digital del terreno batimétrico, servicio WCS (capa emodnet:mean), consultado en noviembre de 2026: <a href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noopener">emodnet.ec.europa.eu/en/bathymetry</a>
+71|IGN — RGE ALTI® a través de la Géoplateforme (servicio WMS, capa ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES), Licence Ouverte Etalab 2.0
+72|© colaboradores de OpenStreetMap (ODbL) — pueblos, cimas, cráteres, ríos, carreteras
+73|IPGP — Cronología de la crisis 1975–1977: <a href="https://www.ipgp.fr/~beaudu/soufriere/IPGP75-77.html" target="_blank" rel="noopener">ipgp.fr/~beaudu/soufriere/IPGP75-77.html</a>
+74|Smithsonian Institution, SEAN Bulletins 1976–1977 (republicados por el IPGP): <a href="https://www.ipgp.fr/~beaudu/soufriere/smithsonian76.html" target="_blank" rel="noopener">ipgp.fr/~beaudu/soufriere/smithsonian76.html</a>
+75|=
+76|Feuillard et al. (1983), <i>JVGR</i> 16 — «The 1975–1977 crisis of La Soufrière de Guadeloupe: a still-born magmatic eruption»
+77|Nicollin et al. (2006), <i>EPSL</i> — domo de 1 467 m, emplazado hacia 1440
+78|Wikipedia FR, «Soufrière (Guadeloupe)»: 900 m de diámetro, Savane à Mulets a 1 140 m, 73 600 evacuados, 25 000 salidas espontáneas
+79|SwissEduc / Stromboli Online, «Soufrière de Guadeloupe – geology»: punto de vista actual sobre la evacuación
+80|DEAL Guadeloupe — ficha de riesgo volcánico: 26 explosiones freáticas mayores
+81|Encyclopædia Universalis — controversia Tazieff / Brousse / Allègre
+82|Datos ausentes
+83|Número de evacuados alojados por municipio de acogida: no se ha encontrado ningún recuento oficial. Solo la encuesta de J. de Vanssay (392 hogares, reclutados a través de las escuelas, funcionarios sobrerrepresentados) ofrece una distribución, mostrada como tal («acogida»). Los municipios de acogida marcados son los que cuentan con al menos 5 hogares de la encuesta; la tesis cita 98 campamentos en 18 municipios sin nombrarlos.
+84|Número de salidas hacia la Francia metropolitana y número de personas que permanecieron en la zona pese a la orden: no cuantificados en las fuentes consultadas (solo «algunos individuos», de Vanssay).
+85|Población entre dos censos: no representada. La cifra mostrada sigue siendo la de 1974 hasta el censo siguiente (1982); ninguna interpolación.
+86|Número de sismos de junio a octubre de 1975 y después de marzo de 1977: no representado (solo se conoce el total del IPGP de 16 467 sismos de junio de 1975 a abril de 1977).
+87|Altura de los penachos del 12 de agosto, del 30 de agosto y del 29 de enero: no encontrada.
+88|Contorno oficial de la zona evacuada, a escala de los barrios: no encontrado. La evacuación se representa por municipio entero.
+89|Mapa de la edificación en 1976: no hay ninguna ortofotografía de 1965–1980 disponible en línea para Guadalupe en la Géoplateforme (solo lo está la cobertura de los años 1950).
+90|Una creación de TiPunchLabs
+91|Cargando el relieve IGN…
+92|El mismo punto de vista que en la página de inicio. Arrastra para explorar.
+93|Iniciar la cronología
+94|Edificios: hoy
+95|Arrastrar hace girar la vista. Desactívalo para desplazar el mapa.
+96|Un dedo: desplazar · dos dedos: zoom y giro
+97|Emisión menor
+98|s. d.
+99|Salidas espontáneas (~25 000)
+100|Evacuación en curso
+101|Zona evacuada
+102|Retornos parciales
+103|{n} en centros de alojamiento ({d})
+104|7 municipios · de 72 000 a 73 600 personas
+105|Retorno en curso
+106|anunciado el 18 de noviembre
+107|Retorno concluido · ninguna víctima
+108|Desde el {d} de 1976: {t}.
+109|Vida normal: ninguna medida de evacuación en esa fecha.
+110|Municipio de acogida durante la evacuación: {n} de los 372 hogares de la encuesta de Vanssay están alojados allí (muestra no representativa).
+111|Fuera de la zona evacuada; sin acogida registrada en la encuesta de Vanssay.
+112|El {d}: {t}.
+113|Cerrar la ficha
+114|Censos del INSEE. 1967 → 1974: {a} · 1974 → 1982: {b} (conocido a posteriori, en gris).
+115|{n} — censos del INSEE: 
+116|Centros de alojamiento: <b>{n}</b> {t}.
+117|No se conoce ningún recuento oficial por municipio de acogida.
+118|Evacuación levantada el 1 de diciembre; los campamentos cierran poco a poco.
+119|¿evacuada?
+120|evacuada
+121|acceso de día
+122|retorno parcial
+123|acogida
+124|en {m} de {y}
+125|<b>{a}</b> habitantes en los 32 municipios en el censo de 1974, de los cuales <b>{b}</b> en los 7 municipios evacuados el 15 de agosto de 1976.
+126|evacuación obligatoria
+127|acceso de día para trabajar (7:00 – 18:00)
+128|día 5:00 – 18:00; noche: acceso y estancia prohibidos
+129|retorno autorizado (decisión del 18 de noviembre)
+130|reanudación de la vida diurna; noche prohibida
+131|barreras abiertas de 7:00 a 18:00
+132|norte (hasta Petit Bel Air) reabierto: 4 500 personas
+133|norte: vida normal; sur: noche previa declaración
+134|las 3/4 partes de la población han regresado
+135|este del pont des Dames: noche previa declaración; en el resto 5:00 – 18:00
+136|Matouba, Papaye y una parte del municipio evacuados
+137|ya sin salvoconductos de día; noche prohibida
+138|día libre; noche previa declaración en la gendarmería
+139|500 de día, 300 de noche, de 8 500 hab.
+140|evacuada según el Smithsonian (discutido)
+141|retorno autorizado el 24 de agosto
+142|reabierta a la vida normal
+143|solo ha regresado una cuarta parte; pocos se quedan por la noche
+144|en los centros la noche del 15 de agosto
+145|aproximadamente, a finales de agosto
+146|personas con ración a 15 de septiembre
+147|aún en los campamentos el 18 de noviembre
+148|La Soufrière antes de la crisis
+149|Un domo de lava andesítica de 1 467 m, punto culminante de las Antillas Menores, de unos 900 m de ancho en su base. Se formó durante la última erupción magmática, hacia 1440 o hacia 1530 según los estudios. Saint-Claude y Basse-Terre, la prefectura, se escalonan en sus laderas suroeste.
+150|Wikipedia FR; Nicollin et al. 2006
+151|Despertar sísmico
+152|La red del observatorio registra un enjambre: 188 sismos del 25 al 27 de noviembre, 211 en el mes. El prefecto es avisado ya en noviembre de 1975. En superficie, nada visible.
+153|Cronología IPGP 1975–77; Wikipedia FR (el SEAN cuenta 25 sismos en noviembre)
+154|La sismicidad se dispara
+155|607 sismos en marzo, 22 de ellos sentidos; luego 729 en abril, 611 en mayo y 668 en junio. El volcán no muestra todavía ningún signo en superficie.
+156|Cronología IPGP 1975–77 (el SEAN da 747 en abril)
+157|8 de julio: primera explosión freática
+158|Una explosión de vapor reabre la fractura de 1956 en el flanco sureste del domo, a lo largo de 300 a 400 m. La nube de polvo sume a Saint-Claude en la oscuridad durante 20 a 40 min. Hacia el oeste, las cenizas alcanzan 8 cm cerca de la cima y de 1 a 2 cm en Basse-Terre. Una colada de barro desciende por la rivière du Carbet a lo largo de 3,5 km. Ninguna lava: es roca antigua del domo, pulverizada por el vapor.
+159|8:55 (IPGP) · 8:56 (SEAN)
+160|Cronología IPGP 1975–77; Smithsonian SEAN 1976–77
+161|Finales de julio: la Fente du Nord se reabre
+162|En la noche del 24 al 25, 202 sismos, 4 de ellos sentidos. El 25, un tremor de 10 min acompaña una emisión de cenizas que espolvorea Matouba y Papaye. Cerca del Lac de Soufre, la Fente du Nord se reabre a lo largo de 50 m. Altura del penacho no documentada.
+163|14:00
+164|Cronología IPGP 1975–77
+165|8 de agosto: tremor y bloques
+166|Un tremor de 11 minutos. Caen bloques sobre los flancos de l’Échelle y cenizas sobre Matouba y Papaye. Una pequeña colada de barro desciende por la ravine Matylis. Altura del penacho no documentada.
+167|19:30
+168|4 de junio de 1976 — Capesterre-de-Guadeloupe toma el nombre de Capesterre-Belle-Eau.
+169|Municipios
+170|=
+171|12 de agosto: la explosión que da un vuelco a la crisis
+172|Una violenta emisión de cenizas. Los análisis señalan en ellas «material juvenil», hasta un 40 % de vidrio magmático según el IPGP. Por temor a un ascenso de magma, se evacuan Matouba y Papaye, y luego Saint-Claude. Unas 25 000 personas ya se habían marchado por iniciativa propia. Esta interpretación será cuestionada: la erupción nunca llegará a ser magmática. Altura del penacho y dirección de las cenizas no documentadas.
+173|Smithsonian SEAN 1976–77; Cronología IPGP 1975–77; Wikipedia FR
+174|13 de agosto, 15:10 — explosión de cenizas; colada de barro en la ravine Matylis tras una fuerte lluvia.
+175|15 de agosto: evacuación obligatoria
+176|El prefecto ordena la evacuación total y obligatoria del sur de Basse-Terre, prefectura incluida: siete municipios, de Vieux-Habitants a Capesterre-Belle-Eau. 72 000 personas según el Smithsonian, 73 600 según otras fuentes; estos siete municipios contaban con 72 265 habitantes en el censo de 1974. Esa misma noche, 18 500 personas llegan a los centros de alojamiento, 98 campamentos repartidos en 18 municipios de Basse-Terre y de Grande-Terre; los demás se alojan en casa de familiares, de amigos o en alquiler, sobre todo en la región de Pointe-à-Pitre.
+177|Smithsonian SEAN 1976–77; Wikipedia FR; Ayuntamiento de Trois-Rivières; Éd. de la Sorbonne; INSEE 1974; J. de Vanssay, tesis 1979 (cronología según France-Antilles, FR3 y la prefectura)
+178|24 de agosto — los habitantes de Vieux-Fort son autorizados a volver a sus casas.
+179|J. de Vanssay, tesis 1979 (cronología según France-Antilles, FR3 y la prefectura)
+180|26 de agosto — barreras abiertas de 7:00 a 18:00 para Capesterre, Trois-Rivières, Gourbeyre y Vieux-Habitants.
+181|16–17 de agosto: sismos sentidos hasta Pointe-à-Pitre
+182|Un sismo de magnitud 4,2 a 4,6 según las fuentes, de intensidad VI en Basse-Terre y Saint-Claude. Hay 725 sismos ese día, unos 900 al día siguiente. Una fractura radial se abre al noroeste del domo. El 17, según el Smithsonian, 1 500 habitantes de Vieux-Fort son evacuados a su vez (el municipio contaba con 1 157 en 1974). El Ayuntamiento de Trois-Rivières escribe, por el contrario, que Vieux-Fort, resguardado por los monts Caraïbes, pudo quedarse.
+183|17:30 (SEAN) · 19:40 (IPGP)
+184|Smithsonian SEAN 1976–77; Cronología IPGP 1975–77; Ayuntamiento de Trois-Rivières; INSEE 1974
+185|21 de agosto: explosión nocturna
+186|Un tremor armónico de 11 minutos. La fractura sureste se ensancha y proyecta bloques de hasta 1 m a 400 m, hacia l’Échelle. Esta vez el viento lleva las cenizas hacia el sur: Gourbeyre, Trois-Rivières y Vieux-Fort reciben alrededor de 1 mm. Altura del penacho no documentada.
+187|23:26
+188|Smithsonian SEAN 1976–77; Cronología IPGP 1975–77
+189|24 de agosto: récord de sismicidad
+190|A las 2:56, un sismo M 4,1 bajo el flanco oeste. Le siguen más de un millar de sismos antes de las 15:30: 1 257 en el día según el Smithsonian, 1 527 según el IPGP, récord de la crisis. En total, el mes de agosto contará 5 989 sismos.
+191|2:56
+192|25 de agosto, 16:00 — explosión freática, nubes oscuras desde el Gouffre Tarissan y la Dent de l’Est; cenizas húmedas.
+193|26 de agosto: columnas de cenizas en el Gouffre Tarissan
+194|Desde el 22, sale vapor al sur del domo, en el Gouffre Tarissan, el Pont Chinois y el Gouffre Dupuy. También el 22, una lluvia desencadena una colada de barro en la Rivière du Galion. El 26, columnas de cenizas de 100 a 200 m se elevan por encima del Tarissan y de la fractura SE. Hacia el oeste, depositan 2 cm en las laderas y de 1 a 2 mm en los pueblos de la costa.
+195|=
+196|30 de agosto: la explosión que sorprende a los vulcanólogos
+197|Un tremor de 22 a 24 min. Bloques de hasta 1 m caen en la cima: los siete vulcanólogos presentes son alcanzados y cuatro resultan heridos. Una nueva fractura se abre en el flanco SE, la «Faille du 30 août», y el Cratère Sud se reactiva. Coladas de barro descienden por la ravine Matylis (de 1 a 1,5 m de espesor) y la Rivière du Galion. Haroun Tazieff, de vuelta en el lugar, cuestiona el diagnóstico alarmista de Robert Brousse, respaldado por Claude Allègre: la controversia se hace pública. Altura del penacho no documentada.
+198|10:15 (SEAN) · 10:31 (IPGP)
+199|Smithsonian SEAN 1976–77; Cronología IPGP 1975–77; Wikipedia FR; Universalis
+200|31 de agosto: nube a 2 000 m
+201|Al anochecer, la nube de vapor alcanza 2 000 m de altitud, unos 530 m por encima de la cima. Cerca de la boca principal se miden de 6 a 8 cm de cenizas descritas como juveniles (80 % de vidrio). Esta interpretación será puesta en entredicho. Bloques de hasta 20 cm son proyectados a 400 m.
+202|al anochecer
+203|1 de septiembre — penachos de vapor de 300 m empujados hacia el oeste.
+204|14 de septiembre: soplo lateral
+205|Una explosión en la cima, con un tremor de 5 a 9 min. Desde una fisura al sur de la boca principal, un soplo dirigido defolia la vegetación a lo largo de 500 m. Algunos bloques alcanzan el Chemin des Dames y la Savane à Mulets; Saint-Claude recibe unos 3 mm de cenizas. Para el IPGP, es el evento más importante de la crisis por sus efectos. Altura del penacho no documentada.
+206|19:22
+207|15 de septiembre: primeros retornos
+208|Vieux-Habitants y Capesterre hasta Petit Bel Air se reabren a la vida normal: 4 500 personas pueden regresar. El retorno sigue siendo tímido: dos días después, solo ha vuelto una cuarta parte de los habitantes de Vieux-Habitants. Ese mismo día, 32 788 personas reciben raciones en los centros de alojamiento.
+209|27 de septiembre — Trois-Rivières: 500 personas acuden a trabajar de día, 300 se quedan por la noche, de 8 500 habitantes.
+210|22 de septiembre: el penacho más alto
+211|Un tremor de 18 a 19 min; el penacho sube hasta unos 3 500 m. Sin proyección de bloques. Los alisios empujan las cenizas hacia el oeste: 5 mm en la Savane à Mulets, de 1 mm a 1 cm entre Baillif y Vieux-Habitants. Al día siguiente, las lluvias desencadenan coladas de barro en los flancos sur y oeste.
+212|6:15 (IPGP) · 6:45 (SEAN)
+213|2 de octubre: columna de 1 000 a 1 500 m
+214|Una emisión de vapor y cenizas en columna de 1 000 a 1 500 m. Un velo de cenizas se deposita hasta 7 km a sotavento, y le siguen coladas de barro. La dirección del viento no está documentada: se adopta el oeste de los alisios.
+215|16:30
+216|4 de octubre: nuevo régimen de estancia
+217|La prefectura gradúa el acceso. Vida normal en Vieux-Habitants y al norte de Capesterre. Al sur de Capesterre, en Trois-Rivières y al este de Gourbeyre: acceso libre de día, noche posible previa declaración en la gendarmería. Basse-Terre, Saint-Claude, Baillif y el resto de Gourbeyre: abiertos de 5:00 a 18:00, noche prohibida.
+218|10 de octubre, 11:10 — cenizas: 4 mm en la cima y en Marigot, 5,5 km al oeste.
+219|18 de octubre — Capesterre: «las 3/4 partes de la población han regresado».
+220|Octubre: nueva crisis sísmica
+221|El 22 de octubre, 182 sismos de magnitud superior a 2,2 se suceden en 2 h 40 min. Con 2 315 sismos, octubre es el segundo mes más activo de la crisis.
+222|13:30 – 16:10
+223|30 de octubre: las cenizas se van hacia el este
+224|Una explosión freática de 9 minutos desde el Gouffre Tarissan. Hecho poco frecuente: las cenizas alcanzan Capesterre-Belle-Eau, en la costa de barlovento. El viento ha cambiado. Altura del penacho no documentada.
+225|22:38 (IPGP) · hacia las 10:00 (SEAN)
+226|28–29 de octubre — reanudación de la vida diurna en Basse-Terre; ya sin salvoconductos para Saint-Claude.
+227|1 de noviembre, 13:00 — explosión de 6 min en el Cratère Sud; bloques de hasta 2 kg en el Col de l’Échelle.
+228|6 de noviembre, 21:48 — penacho de 1 000 m; polvo fino sobre Saint-Claude y Basse-Terre.
+229|7 de noviembre, 22:56 — emisión de 3 min; polvo hacia Baillif.
+230|10 de noviembre, 1:34 — tremor de 1 min 40 s; polvo en Matouba y Baillif.
+231|18 de noviembre: se decide el retorno
+232|Una conferencia de expertos, reunida en París del 15 al 18 de noviembre, concluye que la crisis ha terminado; el Gobierno autoriza el retorno a Basse-Terre a partir del 1 de diciembre. La víspera, France-Antilles estimaba que solo había vuelto entre el 15 y el 20 % de la población; 7 000 refugiados permanecen en los campamentos. Las explosiones continúan, más débiles: 1, 6, 7, 10 y 30 de noviembre.
+233|Cronología IPGP 1975–77; Smithsonian SEAN 1976–77; J. de Vanssay, tesis 1979 (cronología según France-Antilles, FR3 y la prefectura)
+234|30 de noviembre, por la tarde — emisión de polvo en el Cratère Sud.
+235|1 de diciembre: retorno concluido
+236|Fin de la evacuación en Basse-Terre, Saint-Claude y Baillif: según el Smithsonian, todos los evacuados pueden regresar. Otras fuentes fechan el final el 18 de noviembre (decisión) o el 15 de diciembre. El retorno es lento: escuelas de Basse-Terre reabiertas el 1 de enero de 1977, hospitales todavía cerrados a finales de diciembre. La crisis no causa ninguna víctima.
+237|Smithsonian SEAN 1976–77; Wikipedia FR; SwissEduc; J. de Vanssay, tesis 1979 (cronología según France-Antilles, FR3 y la prefectura)
+238|5 de enero de 1977, 7:15 — 1 mm de cenizas en Saint-Claude.
+239|13 de enero, 8:50 — 1 mm de cenizas en el Parnasse.
+240|14 de enero, 14:43 y 20:52 — dos explosiones; bloques hasta el Col de l’Échelle.
+241|15 de enero, 1:05 — bloques de 50 cm en la carretera de la Citerne; lahar en el Col de l’Échelle.
+242|17 de enero, 12:12 — nueva explosión freática.
+243|19 de enero, 1:01 — nueva explosión freática.
+244|29 de enero de 1977: la explosión más fuerte
+245|Se oye hasta la costa. Bloques de 0,5 m son proyectados hasta 1 km de las fisuras, y una losa del refugio del Galion queda perforada. Se emiten unos 73 000 m³ de materiales. Cenizas: 5 cm en la Savane à Mulets, 2 cm en los Bains Jaunes, 5 mm en Matouba y Papaye. Altura del penacho no documentada.
+246|19:11
+247|13 de febrero: explosión en el Cratère Sud
+248|Una explosión freática de 20 min. Algunos bloques alcanzan la ravine Matylis, y Papaye recibe 2 mm de cenizas. Altura del penacho no documentada.
+249|17:48
+250|1 de marzo de 1977: última explosión
+251|La última explosión freática de la crisis parte del Cratère Sud. Saint-Claude recibe 1 mm de polvo. Altura del penacho no documentada.
+252|5:12
+253|Junio de 1977: fin de la crisis
+254|La sismicidad vuelve al nivel de junio de 1975. Balance: 26 explosiones freáticas entre el 8 de julio de 1976 y el 1 de marzo de 1977, unos 16 000 sismos, unos 800 000 m³ de bloques y cenizas (≈ 870 000 t). Ninguna lava, ninguna víctima. En 2014, un análisis retrospectivo concluyó que los datos de la época no permitían considerar un escenario claramente más probable que otro, erupción magmática incluida. Hoy, los científicos del observatorio consideran justificada la evacuación a la vista de esos datos.
+255|Cronología IPGP 1975–77; Smithsonian SEAN 1976–77; Hincks et al. 2014; SwissEduc
+256|Sur de Basse-Terre (zona evacuada)
+257|Norte de Basse-Terre
+258|=
+259|=
+260|=
+261|=
+262|=
+263|=
+264|=
+265|=
+266|=
+267|=
+268|=
+269|=
+270|=
+271|=
+272|=
+273|=
+274|Gouffre 56 · fractura SE
+275|=
+276|Grabado: el macizo de la Soufrière visto desde el mar, frente a Basse-Terre. El domo domina las laderas habitadas de Saint-Claude y de Basse-Terre.
+277|Secciones
+278|Prensa
+279|Reconstrucción y fuentes
+280|Un volcán sin lava vacía la mitad de una isla.
+281|<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>Explorar el relieve en 3D
+282|Vista desde el mar, a 3,6 km del frente marítimo de Basse-Terre, Guadalupe. Grabado calculado a partir del relieve IGN, alturas reales.
+283|Guadalupe, verano de 1976. La Soufrière escupe vapor, cenizas y bloques. Por temor a una erupción mayor, 72 000 personas abandonan el sur de Basse-Terre durante tres meses y medio. Nunca tendrá lugar.
+284|25 de noviembre de 1975
+285|La tierra empieza a temblar
+286|La red del observatorio registra un enjambre: 188 sismos del 25 al 27 de noviembre, 211 en el mes. En superficie, nada visible. En la primavera de 1976, la sismicidad se dispara: 607 sismos en marzo, 729 en abril.
+287|Ver este momento en 3D
+288|8 de julio de 1976
+289|La primera explosión
+290|A las 8:55, una fractura se reabre en el flanco sureste del domo. Una nube de polvo sume a Saint-Claude en la oscuridad durante 20 a 40 minutos. Ninguna lava: es roca antigua, pulverizada por el vapor. Unos 25 000 habitantes se marchan por iniciativa propia.
+291|15 de agosto de 1976
+292|La orden de evacuar
+293|Unos análisis de cenizas hacen temer un ascenso de magma. El prefecto ordena la evacuación del sur de Basse-Terre, prefectura incluida: siete municipios, 72 000 personas según el Smithsonian, 73 600 según otras fuentes. Esa misma noche, 18 500 de ellas llegan a los centros de alojamiento.
+294|30 de agosto de 1976
+295|Los científicos ya no están de acuerdo
+296|Una explosión sorprende a siete vulcanólogos en la cima: cuatro resultan heridos. Haroun Tazieff considera sobrestimado el peligro y cuestiona el diagnóstico de Robert Brousse, respaldado por Claude Allègre. La controversia se vuelve nacional.
+297|4 de octubre de 1976
+298|Un retorno por etapas
+299|Vieux-Habitants y el norte de Capesterre reabrieron el 15 de septiembre. La prefectura gradúa después el acceso: libre de día, noche previa declaración o noche prohibida según el municipio. A finales de septiembre, 300 personas duermen en Trois-Rivières, de 8 500 habitantes.
+300|1 de diciembre de 1976
+301|Basse-Terre reabre
+302|Una conferencia de expertos concluye el 18 de noviembre que el peligro ha terminado. La evacuación se levanta el 1 de diciembre. El retorno es lento: las escuelas de Basse-Terre no reabren hasta el 1 de enero de 1977.
+303|1 de marzo de 1977
+304|La última explosión
+305|El volcán se calma en primavera. Balance: 26 explosiones freáticas, ninguna lava, ninguna víctima. Los científicos hablarán de una erupción magmática abortada.
+306|Sismos por mes
+307|Sismos registrados por mes
+308|De noviembre de 1975 a marzo de 1977. Una barra = un mes entero. Fuente: OVSG-IPGP.
+309|Sismos registrados por mes, de noviembre de 1975 a marzo de 1977. Máximo en agosto de 1976: 5 989.
+310|noviembre de 1975
+311|nov
+312|diciembre de 1975
+313|enero de 1976
+314|ene
+315|febrero de 1976
+316|marzo de 1976
+317|marzo
+318|abril de 1976
+319|mayo de 1976
+320|mayo
+321|junio de 1976
+322|julio de 1976
+323|jul
+324|agosto de 1976
+325|septiembre de 1976
+326|sep
+327|octubre de 1976
+328|noviembre de 1976
+329|diciembre de 1976
+330|enero de 1977
+331|febrero de 1977
+332|marzo de 1977
+333|El 8 de julio por la mañana, la montaña se abre. Al día siguiente, esto es lo que podía leerse en Guadalupe.
+334|France-Antilles, portada del día
+335|9 de julio de 1976
+336|El diario local sale al día siguiente de la primera explosión. Anuncia una lluvia de cenizas sobre Saint-Claude y Matouba, y la marcha del 70 % de los habitantes.
+337|Ver la portada original, digitalizada por el IPGP
+338|Titular recompuesto, palabra por palabra, con mayúsculas normalizadas. La página en sí no se reproduce aquí: sus derechos de reutilización no han sido verificados.
+339|=
+340|Esa misma noche, el telediario entrevista al vulcanólogo Haroun Tazieff. Secuencia de dos minutos, presentada por Claude Sérillon.
+341|Ver el archivo en ina.fr
+342|11 de julio de 1976
+343|=
+344|Primer artículo del diario nacional sobre la crisis, tres días después de la explosión.
+345|Ver la página digitalizada (IPGP)
+346|14 de agosto de 1976
+347|=
+348|Después de Saint-Claude, se evacua Baillif, así como a los enfermos de Basse-Terre. La orden general de evacuación llega al día siguiente.
+349|Reportaje de Bernard Pradinaud el día en que el prefecto ordena la evacuación del sur de Basse-Terre.
+350|16 de agosto de 1976
+351|La portada recoge la advertencia del geólogo Robert Brousse y cifra el éxodo: 70 000 personas huyen del volcán.
+352|17 de agosto de 1976
+353|El artículo de Maurice Arvonny anuncia 70 000 evacuados y va acompañado de un recuadro sobre las grandes catástrofes volcánicas.
+354|El periódico describe una Guadalupe que se organiza a la espera de la erupción.
+355|22 de agosto de 1976
+356|Un reportaje de siete minutos sobre el coste económico de la evacuación, una semana después de la orden del prefecto.
+357|26 de agosto de 1976
+358|El titular da la razón al Sr. Feuillard, del observatorio vulcanológico, que estaba preocupado. El 24 de agosto es el día más agitado de toda la crisis.
+359|=
+360|El semanario estadounidense dedica un artículo a la evacuación, firmado por Bernard Diederich: la crisis se sigue mucho más allá de Francia.
+361|Leer en time.com
+362|1 de septiembre de 1976
+363|Dominique Pouchin relata la explosión del 30 de agosto, que sorprendió al equipo científico en la cima.
+364|29 de octubre de 1976
+365|Bajo el antetítulo «La controverse sur le volcan de la Soufrière», el periódico anuncia la sanción impuesta a Tazieff, que cuestionaba la evacuación.
+366|11 de noviembre de 1976
+367|=
+368|Los dos científicos se enfrentan en directo en el plató de Julien Besançon. El título francés del archivo no ha podido verificarse; este es descriptivo.
+369|Ver el archivo en mediaclip.ina.fr
+370|19 de noviembre de 1976
+371|La portada anuncia el fin de la evacuación, decidido la víspera en París, y la llegada de Haroun Tazieff a Guadalupe.
+372|20 de noviembre de 1976
+373|Dominique Pouchin informa de la decisión del secretario de Estado para los DOM-TOM y de la «reconquista» de las zonas evacuadas.
+374|Los titulares reproducen las palabras impresas, con mayúsculas normalizadas; el título del debate del 11 de noviembre es descriptivo. Los resúmenes están redactados para este sitio. Portadas de France-Antilles y páginas de Le Monde digitalizadas por François Beauducel (IPGP): <a href="https://www.ipgp.fr/~beaudu/soufriere/forum76.html" rel="noopener" target="_blank">À propos de la polémique « Soufrière 1976 »</a>. Las fechas de Le Monde son las del número.
+375|Dos imágenes, un solo punto de vista: el del grabado inicial. A la izquierda, lo que está medido. A la derecha, lo que la reconstrucción le añade.
+376|El relieve solo, sin color ni revestimiento, visto desde el mar.
+377|<b>Medido</b> El relieve IGN RGE ALTI, con unos 8 m de resolución alrededor de la cima y 48 m en el resto, sin exageración de las alturas. Es el relieve de hoy.
+378|La misma vista en la reconstrucción, el 30 de agosto de 1976: penacho en la cima, municipios evacuados rayados, edificios.
+379|<b>Reconstruido</b> El 30 de agosto de 1976: penacho y bloques en la cima, municipios evacuados con rayado, edificación estimada de 1976. Las fechas y los lugares tienen fuente; las formas son esquemáticas.
+380|Medido
+381|Relieve y límites de los municipios: IGN.
+382|Fondos marinos: EMODnet.
+383|Sismos por mes: OVSG-IPGP.
+384|Habitantes: censos del INSEE.
+385|Reconstruido
+386|Explosiones, cenizas y coladas de barro, en su fecha: IPGP y boletines del Smithsonian.
+387|Evacuación y retornos, municipio por municipio: tesis de J. de Vanssay (1979).
+388|Aproximado
+389|La edificación de 1976 es una estimación: dos de cada tres edificios no tienen fecha.
+390|La forma de los penachos, el oleaje y la iluminación son esquemáticos.
+391|El domo ha cambiado desde 1976.
+392|Cuando las fuentes discrepan, se indican los dos valores
+393|Evacuados: 72 000 según el Smithsonian, 73 600 según otras fuentes.
+394|Sismos del 24 de agosto: 1 257 según el Smithsonian, 1 527 según el IPGP.
+395|Fin de la evacuación: decidido el 18 de noviembre, efectivo el 1 de diciembre.
+396|Vieux-Fort: evacuada según el Smithsonian, autorizada a quedarse según el Ayuntamiento de Trois-Rivières.
+397|Proyecto documental con fines pedagógicos. Datos IGN (Licence Ouverte Etalab 2.0), EMODnet Bathymetry, INSEE, © colaboradores de OpenStreetMap. Los archivos de prensa siguen siendo propiedad de sus editores. La lista completa de fuentes y aproximaciones figura en la reconstrucción, botón «Fuentes».<p class="made"><a href="https://xgueret.tipunchlabs.fr/" rel="noopener" target="_blank">Una creación de TiPunchLabs</a></p>
+398|=
+399|Guadalupe, 1976: la Soufrière entra en erupción sin lava y 72 000 personas son evacuadas. La cronología, la prensa de la época y una reconstrucción 3D con fuentes.
+400|<b>{v}</b> sismos en todo el mes de {l}. Es un total mensual, no una medida del {w}.
+401|<b>5 989</b> sismos en todo el mes de agosto de 1976. Es un total mensual, no una medida del 15 de agosto.

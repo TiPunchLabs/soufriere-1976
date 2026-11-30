@@ -24,6 +24,8 @@ gravure.svg             engraving computed from the terrain (homepage viewpoint)
 vue-*.jpg               method figures
 doc/                    architecture and development notes
 captures/               design-review screenshots
+tools/                  generator scripts (data prep, engraving, i18n, page passes)
+docs/missions/          Agent Mission Workflow missions
 ```
 
 ## Editorial rules
@@ -42,5 +44,5 @@ captures/               design-review screenshots
 
 ## Important
 
-The generator scripts (terrain, engraving, i18n, patches) currently live outside the repository
-(session scratchpad). See `doc/development.md` before regenerating anything.
+Generator scripts in `tools/` are one-off passes, not a build: page patches are not idempotent
+and raw downloads are not versioned. See `tools/README.md` before regenerating anything.
