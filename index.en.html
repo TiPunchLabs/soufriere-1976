@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>La Soufrière 1976</title>
+<meta content="Guadeloupe, 1976: La Soufrière erupts without lava and 72,000 people are evacuated. The timeline, the press of the time and a sourced 3D reconstruction." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=Barlow:wght@500;600&amp;family=Spectral:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link as="image" href="gravure.svg" rel="preload"/>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root { --paper: #f3ecdc; --ink: #14110f; --sulfur: #efc530; --rule: rgba(20, 17, 15, .22); --pad: clamp(18px, 4.5vw, 64px); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 20px/1.55 Spectral, Georgia, serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad); }
+  .disp { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.012em; line-height: .92; }
+  .ui { font-family: Barlow, system-ui, sans-serif; font-weight: 500; }
+  .quiet { font: 500 15px/1.3 Barlow, system-ui, sans-serif; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .quiet:hover { text-decoration-thickness: 2px; }
+
+  /* ---- opening screen: one panoramic scene */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+  #art { position: absolute; max-width: none; pointer-events: none; }
+  /* leaving for the 3D scene: the words step aside, the engraving stays */
+  .mast, .lower, .top, .where { transition: opacity .32s ease, transform .32s ease; }
+  .hero.leaving .mast, .hero.leaving .top { opacity: 0; transform: translateY(-10px); }
+  .hero.leaving .lower, .hero.leaving .where { opacity: 0; transform: translateY(10px); }
+  .top { position: absolute; inset: 0 0 auto 0; z-index: 3; display: flex; justify-content: flex-end; gap: clamp(14px, 2.4vw, 30px); padding: 18px var(--pad);
+    font: 500 15px Barlow, system-ui, sans-serif; }
+  .top a { text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
+  .top a:hover { border-color: var(--ink); }
+  .langs { display: inline-flex; gap: 6px; font-weight: 600; }
+  .langs a { padding: 4px 4px; }
+  .langs a[aria-current="true"] { background: var(--sulfur); }
+  .mast { position: absolute; z-index: 2; left: var(--pad); top: clamp(40px, 5.5svh, 64px); right: var(--pad); }
+  .presents { margin: 0; display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 clamp(19px, 2.1vw, 30px)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0; }
+  .presents img { width: clamp(40px, 4.4vw, 64px); height: auto; display: block; }
+  .presents span { padding: .08em .12em 0; }
+  .mast h1 { font-size: clamp(60px, min(11vw, 20svh), 200px); padding-top: .08em; margin-top: 6px; }
+  .lower { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(28px, 5svh, 52px); }
+  .mast h1 span { display: block; width: max-content; }
+  .mast .yr { background: var(--sulfur); padding: .04em .1em 0 .06em; margin-left: -.06em; }
+  .hook { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.25; font-weight: 500; max-width: 19em; }
+  .hook span { background: var(--paper); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .08em .3em .08em 0; }
+  .act { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(16px, 2.6svh, 28px); background: var(--ink); color: var(--paper); text-decoration: none;
+    font: 600 18px/1 Barlow, system-ui, sans-serif; padding: 17px 24px; border: 2px solid var(--ink); }
+  .act:hover { background: var(--paper); color: var(--ink); }
+  .act svg { width: 18px; height: 18px; fill: currentColor; }
+  .where { position: absolute; z-index: 2; right: var(--pad); bottom: 14px; max-width: 34em; text-align: right; font: 500 12.5px/1.4 Barlow, system-ui, sans-serif; }
+  .where span { background: var(--paper); padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  /* ---- reading sections */
+  section { padding: clamp(64px, 9vw, 120px) 0; border-top: 2px solid var(--ink); }
+  .sec-h { font-size: clamp(40px, 6vw, 84px); }
+  .intro { margin-top: 18px; max-width: 34em; }
+
+  /* chronology with the seismic chart alongside */
+  .chrono { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: clamp(28px, 6vw, 96px); margin-top: clamp(32px, 5vw, 64px); align-items: start; }
+  .pas-list { list-style: none; padding: 0; }
+  .pas { padding: 30px 0 34px; border-top: 1px solid var(--rule); max-width: 33em; }
+  .pas time { display: inline-block; font: 800 clamp(30px, 3.4vw, 44px)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; padding: .06em .12em 0 .08em; margin-left: -.08em; }
+  .pas.on time { background: var(--sulfur); }
+  .pas h3 { margin-top: 10px; font-size: 26px; font-weight: 600; line-height: 1.2; }
+  .pas p { margin-top: 10px; }
+  .pas .quiet { display: inline-block; margin-top: 12px; }
+  .side { position: sticky; top: 28px; }
+  .side h3, .chart-inline h3 { font: 600 16px/1.3 Barlow, system-ui, sans-serif; }
+  .side .unit, .chart-inline .unit { font: 500 13.5px/1.35 Barlow, system-ui, sans-serif; margin-top: 2px; }
+  .seis { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+  .seis rect { fill: rgba(20, 17, 15, .16); stroke: var(--ink); stroke-width: 1; }
+  .seis .b.on rect { fill: var(--sulfur); stroke-width: 2; }
+  .seis text { font: 500 10.5px Barlow, sans-serif; fill: var(--ink); text-anchor: middle; }
+  .seis .axis { stroke: var(--ink); stroke-width: 1.5; }
+  .read { margin-top: 12px; font: 500 15px/1.4 Barlow, system-ui, sans-serif; min-height: 4.2em; }
+  .read b { font: 800 34px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; background: var(--sulfur); padding: .04em .14em 0; margin-right: 6px; }
+  .chart-inline { display: none; margin-top: 22px; padding: 16px 0 0; border-top: 1px solid var(--rule); }
+
+  /* press */
+  .lead-in { margin-top: clamp(28px, 4vw, 48px); max-width: 30em; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.35; }
+  .front { margin-top: clamp(24px, 4vw, 44px); border: 2px solid var(--ink); padding: clamp(20px, 4vw, 48px); }
+  .front .pub { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 600 16px Barlow, system-ui, sans-serif; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .front h3 { margin-top: clamp(16px, 3vw, 30px); font: 600 clamp(34px, 6.4vw, 88px)/1.04 Spectral, Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+  .front p { margin-top: 18px; max-width: 34em; }
+  .front .quiet { display: inline-block; margin-top: 14px; }
+  .front .rights { margin-top: 14px; font: 500 13.5px/1.4 Barlow, system-ui, sans-serif; max-width: 46em; }
+  .clips { list-style: none; padding: 0; margin-top: clamp(32px, 5vw, 56px); }
+  .clips li { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 6px clamp(18px, 4vw, 56px); padding: 22px 0; border-top: 1px solid var(--rule); }
+  .clips time { font: 600 15px/1.4 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; padding-top: 4px; }
+  .clips .pub { font: 600 14.5px Barlow, system-ui, sans-serif; }
+  .clips h4 { margin-top: 2px; font-size: clamp(21px, 2.2vw, 27px); font-weight: 600; line-height: 1.2; max-width: 30em; }
+  .clips .sum { margin-top: 6px; font-size: 18px; max-width: 34em; }
+  .clips .quiet { display: inline-block; margin-top: 8px; }
+  .fine { margin-top: 26px; font: 500 14px/1.5 Barlow, system-ui, sans-serif; max-width: 52em; }
+
+  /* method */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vw, 28px); margin-top: clamp(28px, 4vw, 52px); }
+  .pair img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+  figcaption { margin-top: 10px; font: 500 15px/1.4 Barlow, system-ui, sans-serif; }
+  figcaption b { font-weight: 600; background: var(--sulfur); padding: 0 4px; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px clamp(24px, 4vw, 56px); margin-top: clamp(32px, 5vw, 56px); }
+  .three h3 { font: 800 30px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .three ul, .diverge ul { padding-left: 20px; margin-top: 12px; font-size: 18.5px; }
+  .three li, .diverge li { margin-top: 6px; }
+  .diverge { margin-top: clamp(32px, 5vw, 56px); max-width: 38em; }
+  .diverge h3 { font-size: 26px; font-weight: 600; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); margin-top: clamp(28px, 4vw, 52px); }
+  .more h3 { font: 800 30px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .more ul { list-style: none; padding: 0; }
+  .more li { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+  .more h4 { font-size: 23px; font-weight: 600; line-height: 1.2; }
+  .more p { margin-top: 8px; font-size: 18.5px; }
+  .more .quiet { display: inline-block; margin-top: 10px; }
+  .end { margin-top: clamp(36px, 6vw, 64px); }
+  .foot { display: flex; align-items: center; gap: clamp(20px, 5vw, 56px); flex-wrap: wrap; }
+  .sig { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; flex: none; }
+  .sig img { width: 84px; height: auto; display: block; }
+  .sig b { display: block; font: 800 30px/.95 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+  .sig em { display: inline-block; font: 600 16px/1.3 Barlow, system-ui, sans-serif; font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
+  .sig:hover em { background: var(--sulfur); }
+  .legal { flex: 1 1 320px; max-width: 62em; }
+  footer { border-top: 2px solid var(--ink); padding: 20px 0 calc(26px + env(safe-area-inset-bottom)); font: 500 13.5px/1.5 Barlow, system-ui, sans-serif; }
+
+
+  /* ---- scroll hint (top of the page) and back-to-top button */
+  .down { position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font: 500 13px/1 Barlow, system-ui, sans-serif; text-decoration: none; transition: opacity .3s ease; }
+  .down span { background: var(--paper); padding: 2px 6px; }
+  .down i { width: 2px; height: 30px; background: var(--ink); transform-origin: 50% 0; animation: drip 1.7s cubic-bezier(.6, 0, .3, 1) infinite; }
+  @keyframes drip { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1) translateY(30px); opacity: 0; } }
+  .hero.scrolled .down, .hero.leaving .down { opacity: 0; pointer-events: none; }
+  .totop { position: fixed; z-index: 8; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 48px; height: 48px; padding: 0; cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink); display: grid; place-items: center;
+    opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, background .15s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop:hover { background: var(--ink); color: var(--paper); }
+  .totop svg { width: 22px; height: 22px; fill: currentColor; }
+
+  /* ---- motion: blocks rise into place as they are reached, titles and rules unfold, bars grow.
+          Same family of effects on every page; nothing moves when reduced motion is requested. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: .18s ease-in both vt-out; }
+    ::view-transition-new(root) { animation: .32s ease-out both vt-in; }
+    @keyframes vt-out { to { opacity: 0; } }
+    @keyframes vt-in { from { opacity: 0; } }
+    html.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .55s ease-out var(--d, 0s), transform .65s cubic-bezier(.22, .68, .28, 1) var(--d, 0s); }
+    html.js [data-reveal].in { opacity: 1; transform: none; }
+    html.js .sec-h { overflow: hidden; padding-top: .08em; }
+    html.js .sec-h > span { display: block; transform: translateY(108%); transition: transform .75s cubic-bezier(.22, .68, .28, 1); }
+    html.js .sec-h.in > span { transform: none; }
+    html.js main > section { position: relative; border-top-color: transparent; }
+    html.js main > section::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--ink); transform: scaleX(0);
+      transform-origin: 0 50%; transition: transform .9s cubic-bezier(.22, .68, .28, 1); }
+    html.js main > section.in::before { transform: scaleX(1); }
+    html.js .seis rect { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .6s cubic-bezier(.22, .68, .28, 1) calc(var(--i) * 30ms); }
+    html.js .seis.in rect { transform: none; }
+    /* opening screen: the navigation drops in, the masthead rises, the yellow band unrolls */
+    html.js .top { transform: translateY(-110%); transition: opacity .32s ease, transform .5s cubic-bezier(.25, 0, .2, 1); }
+    html.js.ready .top { transform: none; }
+    html.js .presents, html.js .mast h1 span, html.js .lower > *, html.js .where, html.js .down { opacity: 0; transform: translateY(22px); }
+    html.js.ready .presents, html.js.ready .mast h1 span, html.js.ready .lower > *, html.js.ready .where { opacity: 1; transform: none;
+      transition: opacity .5s cubic-bezier(.25, 0, .2, 1) var(--d, 0s), transform .5s cubic-bezier(.25, 0, .2, 1) var(--d, 0s), background-size .7s cubic-bezier(.22, .68, .28, 1) .3s; }
+    html.js.ready .down { opacity: 1; transform: translateX(-50%); transition: opacity .5s ease .9s; }
+    html.js.ready .hero.scrolled .down { opacity: 0; transition: opacity .3s ease; }
+    html.js .mast .yr { background: linear-gradient(var(--sulfur), var(--sulfur)) no-repeat 0 0 / 0% 100%; }
+    html.js.ready .mast .yr { background-size: 100% 100%; }
+    .mast h1 span:nth-child(1) { --d: .08s; } .mast h1 span:nth-child(2) { --d: .18s; } .lower > :nth-child(1) { --d: .3s; } .lower > :nth-child(2) { --d: .4s; } .where { --d: .6s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .down i { animation: none; } }
+  @media (max-width: 860px) {
+    body { font-size: 18.5px; }
+    /* narrow screens: the page is read by scrolling, so the bar keeps the language switch only */
+    .top { justify-content: flex-end; padding-top: 12px; font-size: 14px; }
+    .top > a { display: none; }
+    .mast { top: 52px; }
+    .mast h1 { font-size: clamp(52px, 17.2vw, 150px); }
+    .hook { font-size: 20px; max-width: 16em; }
+    .where { left: var(--pad); text-align: left; font-size: 11.5px; bottom: 58px; }
+    .down { bottom: 6px; }
+    .down i { height: 22px; }
+    .totop { right: 12px; width: 44px; height: 44px; }
+    footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .chrono { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .chart-inline { display: block; }
+    .clips li { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; }
+    .more { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) and (orientation: portrait) {
+    /* portrait: the action sits below the mountain, within reach of the thumb */
+    .lower { position: static; }
+    .lower .hook { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: calc(52px + 34.4vw + 80px); }
+    .lower .act { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(108px, 16svh, 150px); margin: 0; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mast, .lower, .top, .where { transition: none; } }
+</style>
+<link href="index.html" hreflang="fr" rel="alternate"/><link href="index.en.html" hreflang="en" rel="alternate"/><link href="index.es.html" hreflang="es" rel="alternate"/></head>
+<body>
+<main>
+<div class="hero" id="hero">
+<img alt="Engraving: the La Soufrière massif seen from the sea, off Basse-Terre. The dome towers over the inhabited slopes of Saint-Claude and Basse-Terre." id="art" src="gravure.svg"/>
+<nav aria-label="Sections" class="top">
+<a href="#chronologie">Timeline</a>
+<a href="#presse">Press</a>
+<a href="#methode">Reconstruction and sources</a>
+<a href="#plus-loin">Further reading</a>
+<span class="langs" data-notr=""><a aria-current="false" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="true" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="false" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+</nav>
+<div class="mast">
+<p class="presents"><img alt="" height="190" src="tipunchlabs-encre.png" width="240"/><span>TiPunchLabs presents</span></p>
+<h1 class="disp"><span>La Soufrière</span><span class="yr">1976</span></h1>
+</div>
+<div class="lower">
+<p class="hook"><span>A volcano with no lava empties half an island.</span></p>
+<a class="act" href="soufriere-1976.html?view=home&amp;lang=en"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>Explore the terrain in 3D</a>
+</div>
+<a aria-label="Scroll to read on" class="down" href="#chronologie"><span>Scroll</span><i></i></a>
+<p class="where"><span>View from the sea, 3.6 km from the Basse-Terre seafront, Guadeloupe. Engraving computed from the IGN terrain, true heights.</span></p>
+</div>
+<section id="chronologie">
+<div class="wrap">
+<h2 class="sec-h disp"><span>Timeline</span></h2>
+<p class="intro">Guadeloupe, summer 1976. La Soufrière spews steam, ash and blocks. For fear of a major eruption, 72,000 people leave southern Basse-Terre for three and a half months. It will never happen.</p>
+<div class="chrono">
+<ol class="pas-list">
+<li class="pas" data-m="1975-11">
+<time datetime="1975-11-25">25 November 1975</time>
+<h3>The ground begins to shake</h3>
+<p>The observatory’s network records a swarm: 188 earthquakes from 25 to 27 November, 211 over the month. At the surface, nothing is visible. In spring 1976, seismicity surges: 607 earthquakes in March, 729 in April.</p>
+<a class="quiet" href="soufriere-1976.html?d=1975-11-25&amp;lang=en">See this moment in 3D</a>
+</li>
+<li class="pas" data-m="1976-07">
+<time datetime="1976-07-08">8 July 1976</time>
+<h3>The first explosion</h3>
+<p>At 8:55 a.m., a fracture reopens on the south-eastern flank of the dome. A dust cloud plunges Saint-Claude into darkness for 20 to 40 minutes. No lava: it is old rock, pulverised by the steam. About 25,000 residents leave of their own accord.</p>
+<a class="quiet" href="soufriere-1976.html?d=1976-07-08&amp;lang=en">See this moment in 3D</a>
+</li>
+<li class="pas" data-m="1976-08">
+<time datetime="1976-08-15">15 August 1976</time>
+<h3>The order to evacuate</h3>
+<p>Ash analyses raise fears that magma is rising. The prefect orders the evacuation of southern Basse-Terre, prefecture included: seven communes, 72,000 people according to the Smithsonian, 73,600 according to other sources. That same evening, 18,500 of them reach the shelters.</p>
+<a class="quiet" href="soufriere-1976.html?d=1976-08-15&amp;lang=en">See this moment in 3D</a>
+<div aria-hidden="true" class="chart-inline"></div>
+</li>
+<li class="pas" data-m="1976-08">
+<time datetime="1976-08-30">30 August 1976</time>
+<h3>The scientists no longer agree</h3>
+<p>An explosion catches seven volcanologists off guard at the summit: four are injured. Haroun Tazieff considers the danger overestimated and disputes the diagnosis of Robert Brousse, who is backed by Claude Allègre. The controversy becomes national.</p>
+<a class="quiet" href="soufriere-1976.html?d=1976-08-30&amp;lang=en">See this moment in 3D</a>
+</li>
+<li class="pas" data-m="1976-10">
+<time datetime="1976-10-04">4 October 1976</time>
+<h3>A return in stages</h3>
+<p>Vieux-Habitants and the north of Capesterre reopened on 15 September. The prefecture then grades access: free by day, overnight stay on declaration or nights prohibited, depending on the commune. At the end of September, 300 people sleep at Trois-Rivières, out of 8,500 residents.</p>
+<a class="quiet" href="soufriere-1976.html?d=1976-10-04&amp;lang=en">See this moment in 3D</a>
+</li>
+<li class="pas" data-m="1976-12">
+<time datetime="1976-12-01">1 December 1976</time>
+<h3>Basse-Terre reopens</h3>
+<p>On 18 November a conference of experts concludes that the danger is over. The evacuation is lifted on 1 December. The return is slow: Basse-Terre’s schools do not reopen until 1 January 1977.</p>
+<a class="quiet" href="soufriere-1976.html?d=1976-12-01&amp;lang=en">See this moment in 3D</a>
+</li>
+<li class="pas" data-m="1977-03">
+<time datetime="1977-03-01">1 March 1977</time>
+<h3>The last explosion</h3>
+<p>The volcano quietens in the spring. Toll: 26 phreatic explosions, no lava, no casualties. Scientists will speak of an aborted magmatic eruption.</p>
+<a class="quiet" href="soufriere-1976.html?d=1977-03-01&amp;lang=en">See this moment in 3D</a>
+</li>
+</ol>
+<aside aria-label="Earthquakes per month" class="side" id="side">
+<h3>Earthquakes recorded per month</h3>
+<p class="unit">November 1975 to March 1977. One bar = one whole month. Source: OVSG-IPGP.</p>
+<svg aria-label="Earthquakes recorded per month, from November 1975 to March 1977. Maximum in August 1976: 5,989." class="seis" role="img" viewbox="0 0 446 262"><g class="b" data-l="November 1975" data-m="1975-11" data-v="211"><rect height="7.8" style="--i:0" width="18" x="4" y="232.2"></rect><text x="13" y="256">Nov</text></g><g class="b" data-l="December 1975" data-m="1975-12" data-v="88"><rect height="3.2" style="--i:1" width="18" x="30" y="236.8"></rect><text x="39" y="256"></text></g><g class="b" data-l="January 1976" data-m="1976-01" data-v="39"><rect height="3.0" style="--i:2" width="18" x="56" y="237.0"></rect><text x="65" y="256">Jan</text></g><g class="b" data-l="February 1976" data-m="1976-02" data-v="93"><rect height="3.4" style="--i:3" width="18" x="82" y="236.6"></rect><text x="91" y="256"></text></g><g class="b" data-l="March 1976" data-m="1976-03" data-v="607"><rect height="22.3" style="--i:4" width="18" x="108" y="217.7"></rect><text x="117" y="256">Mar</text></g><g class="b" data-l="April 1976" data-m="1976-04" data-v="729"><rect height="26.8" style="--i:5" width="18" x="134" y="213.2"></rect><text x="143" y="256"></text></g><g class="b" data-l="May 1976" data-m="1976-05" data-v="611"><rect height="22.4" style="--i:6" width="18" x="160" y="217.6"></rect><text x="169" y="256">May</text></g><g class="b" data-l="June 1976" data-m="1976-06" data-v="668"><rect height="24.5" style="--i:7" width="18" x="186" y="215.5"></rect><text x="195" y="256"></text></g><g class="b" data-l="July 1976" data-m="1976-07" data-v="1,220"><rect height="44.8" style="--i:8" width="18" x="212" y="195.2"></rect><text x="221" y="256">Jul</text></g><g class="b" data-l="August 1976" data-m="1976-08" data-v="5,989"><rect height="220.0" style="--i:9" width="18" x="238" y="20.0"></rect><text x="247" y="256"></text></g><g class="b" data-l="September 1976" data-m="1976-09" data-v="1,716"><rect height="63.0" style="--i:10" width="18" x="264" y="177.0"></rect><text x="273" y="256">Sep</text></g><g class="b" data-l="October 1976" data-m="1976-10" data-v="2,315"><rect height="85.0" style="--i:11" width="18" x="290" y="155.0"></rect><text x="299" y="256"></text></g><g class="b" data-l="November 1976" data-m="1976-11" data-v="1,040"><rect height="38.2" style="--i:12" width="18" x="316" y="201.8"></rect><text x="325" y="256">Nov</text></g><g class="b" data-l="December 1976" data-m="1976-12" data-v="399"><rect height="14.7" style="--i:13" width="18" x="342" y="225.3"></rect><text x="351" y="256"></text></g><g class="b" data-l="January 1977" data-m="1977-01" data-v="302"><rect height="11.1" style="--i:14" width="18" x="368" y="228.9"></rect><text x="377" y="256">Jan</text></g><g class="b" data-l="February 1977" data-m="1977-02" data-v="179"><rect height="6.6" style="--i:15" width="18" x="394" y="233.4"></rect><text x="403" y="256"></text></g><g class="b" data-l="March 1977" data-m="1977-03" data-v="154"><rect height="5.7" style="--i:16" width="18" x="420" y="234.3"></rect><text x="429" y="256">Mar</text></g><path class="axis" d="M0,240.5 H446"></path></svg>
+<p aria-live="polite" class="read" id="read"></p>
+</aside>
+</div>
+</div>
+</section>
+<section id="presse">
+<div class="wrap">
+<h2 class="sec-h disp"><span>Press</span></h2>
+<p class="lead-in">On the morning of 8 July, the mountain opens. The next day, this is what could be read in Guadeloupe.</p>
+<article class="front">
+<p class="pub"><span>France-Antilles, front page of the day</span><time datetime="1976-07-09">9 July 1976</time></p>
+<h3 data-notr="" lang="fr">La Soufrière s’est ouverte hier matin</h3>
+<p>The local daily comes out the day after the first explosion. It reports a rain of ash on Saint-Claude and Matouba, and the departure of 70% of the residents.</p>
+<a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-07-09_FranceAntilles.jpg" rel="noopener" target="_blank">See the original front page, digitised by the IPGP</a>
+<p class="rights">Headline reset word for word, capitalisation normalised. The page itself is not reproduced here: its reuse rights have not been verified.</p>
+</article>
+<ol class="clips">
+<li><time datetime="1976-07-09">9 July 1976</time><div><p class="pub">Antenne 2</p>
+<h4 data-notr="" lang="fr">Volcan de la Soufrière, interview de Haroun Tazieff</h4><p class="sum">That same evening, the television news interviews the volcanologist Haroun Tazieff. A two-minute sequence, presented by Claude Sérillon.</p><a class="quiet" href="https://www.ina.fr/ina-eclaire-actu/video/cab7601156601/volcan-de-la-soufriere-interview-de-haroun-tazieff" rel="noopener" target="_blank">See the archive on ina.fr</a></div></li>
+<li><time datetime="1976-07-11">11 July 1976</time><div><p class="pub">Le Monde</p>
+<h4 data-notr="" lang="fr">Inquiétude en Guadeloupe après le regain d’activité du volcan de la Soufrière</h4><p class="sum">The national daily’s first article on the crisis, three days after the explosion.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-07-11_LeMonde.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-14">14 August 1976</time><div><p class="pub">France-Antilles</p>
+<h4 data-notr="" lang="fr">Soufrière : la situation devient alarmante</h4><p class="sum">After Saint-Claude, Baillif is evacuated, along with the patients of Basse-Terre. The general evacuation order comes the next day.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-08-14_FranceAntilles.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-15">15 August 1976</time><div><p class="pub">Antenne 2</p>
+<h4 data-notr="" lang="fr">La soufrière</h4><p class="sum">Report by Bernard Pradinaud on the day the prefect orders the evacuation of southern Basse-Terre.</p><a class="quiet" href="https://www.ina.fr/ina-eclaire-actu/video/cab7600872001/la-soufriere" rel="noopener" target="_blank">See the archive on ina.fr</a></div></li>
+<li><time datetime="1976-08-16">16 August 1976</time><div><p class="pub">France-Antilles</p>
+<h4 data-notr="" lang="fr">Le professeur Brousse déclare : « Nous courons à la catastrophe »</h4><p class="sum">The front page carries the warning of the geologist Robert Brousse and puts a figure on the exodus: 70,000 people flee the volcano.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-08-16_FranceAntilles.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-17">17 August 1976</time><div><p class="pub">Le Monde</p>
+<h4 data-notr="" lang="fr">L’éruption de la Soufrière paraît inéluctable</h4><p class="sum">The article by Maurice Arvonny reports 70,000 evacuees and is accompanied by a box on the great volcanic disasters.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-08-17_LeMonde.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-17">17 August 1976</time><div><p class="pub">France-Antilles</p>
+<h4 data-notr="" lang="fr">La Soufrière : le compte à rebours a débuté</h4><p class="sum">The newspaper describes a Guadeloupe organising itself as it awaits the eruption.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-08-17_FranceAntilles.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-22">22 August 1976</time><div><p class="pub">Antenne 2</p>
+<h4 data-notr="" lang="fr">Dossier le prix du volcan</h4><p class="sum">A seven-minute feature on the economic cost of the evacuation, one week after the prefect’s order.</p><a class="quiet" href="https://www.ina.fr/ina-eclaire-actu/video/cab7601791401/dossier-le-prix-du-volcan" rel="noopener" target="_blank">See the archive on ina.fr</a></div></li>
+<li><time datetime="1976-08-26">26 August 1976</time><div><p class="pub">France-Antilles</p>
+<h4 data-notr="" lang="fr">Plus de 1 000 secousses enregistrées en 24 heures</h4><p class="sum">The headline sides with Mr Feuillard, of the volcanological observatory, who was worried. 24 August is the most turbulent day of the whole crisis.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-08-26_FranceAntilles.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-08-30">30 August 1976</time><div><p class="pub">Time</p>
+<h4 data-notr="" lang="fr">The World: Under the Volcano</h4><p class="sum">The American weekly devotes an article to the evacuation, by Bernard Diederich: the crisis is followed well beyond France.</p><a class="quiet" href="https://time.com/archive/6852021/the-world-under-the-volcano/" rel="noopener" target="_blank">Read on time.com</a></div></li>
+<li><time datetime="1976-09-01">1 September 1976</time><div><p class="pub">Le Monde</p>
+<h4 data-notr="" lang="fr">M. Haroun Tazieff a été légèrement blessé au cours d’une mission à la Soufrière</h4><p class="sum">Dominique Pouchin reports on the explosion of 30 August, which caught the scientific team off guard at the summit.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-09-01_LeMonde.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-10-29">29 October 1976</time><div><p class="pub">Le Monde</p>
+<h4 data-notr="" lang="fr">M. Haroun Tazieff est relevé de ses fonctions de chef de service à l’Institut de physique du globe</h4><p class="sum">Under the strapline ‘La controverse sur le volcan de la Soufrière’, the newspaper announces the sanction imposed on Tazieff, who disputed the evacuation.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-10-29_LeMonde.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-11-11">11 November 1976</time><div><p class="pub">TF1</p>
+<h4 data-notr="" lang="fr">Débat entre Claude Allègre et Haroun Tazieff</h4><p class="sum">The two scientists clash live on Julien Besançon’s studio set. The French title of the archive could not be verified; this one is descriptive.</p><a class="quiet" href="https://mediaclip.ina.fr/en/i22314624-heated-debate-between-claude-allegre-and-haroun-tazieff.html" rel="noopener" target="_blank">See the archive on mediaclip.ina.fr</a></div></li>
+<li><time datetime="1976-11-19">19 November 1976</time><div><p class="pub">France-Antilles</p>
+<h4 data-notr="" lang="fr">Verdict de la conférence des experts : retour à la normalisation à partir du 1er décembre</h4><p class="sum">The front page announces the end of the evacuation, decided the day before in Paris, and the arrival of Haroun Tazieff in Guadeloupe.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-11-19_FranceAntilles.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+<li><time datetime="1976-11-20">20 November 1976</time><div><p class="pub">Le Monde</p>
+<h4 data-notr="" lang="fr">À partir du 1er décembre, tous les réfugiés de la Guadeloupe pourront rentrer chez eux, annonce M. Olivier Stirn</h4><p class="sum">Dominique Pouchin reports on the decision of the Secretary of State for the DOM-TOM and the ‘reconquest’ of the evacuated zones.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/1976-11-20a_LeMonde.jpg" rel="noopener" target="_blank">See the digitised page (IPGP)</a></div></li>
+</ol>
+<p class="fine">The headlines reproduce the printed words, capitalisation normalised; the title of the debate of 11 November is descriptive. The summaries were written for this site. France-Antilles front pages and Le Monde pages digitised by François Beauducel (IPGP): <a href="https://www.ipgp.fr/~beaudu/soufriere/forum76.html" rel="noopener" target="_blank">À propos de la polémique « Soufrière 1976 »</a>. The Le Monde dates are those of the issue.</p>
+</div>
+</section>
+<section id="methode">
+<div class="wrap">
+<h2 class="sec-h disp"><span>Reconstruction and sources</span></h2>
+<p class="intro">Two images, a single viewpoint: that of the opening engraving. On the left, what is measured. On the right, what the reconstruction adds to it.</p>
+<div class="pair">
+<figure><img alt="The terrain alone, without colour or dressing, seen from the sea." height="520" loading="lazy" src="vue-relief.jpg" width="1150"/>
+<figcaption><b>Measured</b> The IGN RGE ALTI terrain, at about 8 m resolution around the summit and 48 m elsewhere, with no exaggeration of heights. It is today’s terrain.</figcaption></figure>
+<figure><img alt="The same view in the reconstruction, on 30 August 1976: plume at the summit, evacuated communes hatched, buildings." height="520" loading="lazy" src="vue-reconstitution.jpg" width="1150"/>
+<figcaption><b>Reconstructed</b> 30 August 1976: plume and blocks at the summit, evacuated communes hatched, estimated buildings of 1976. The dates and places are sourced; the shapes are schematic.</figcaption></figure>
+</div>
+<div class="three">
+<div><h3>Measured</h3><ul><li>Terrain and commune boundaries: IGN.</li><li>Seabed: EMODnet.</li><li>Earthquakes per month: OVSG-IPGP.</li><li>Residents: INSEE censuses.</li></ul></div>
+<div><h3>Reconstructed</h3><ul><li>Explosions, ash and mudflows, on their dates: IPGP and Smithsonian bulletins.</li><li>Evacuation and returns, commune by commune: thesis of J. de Vanssay (1979).</li></ul></div>
+<div><h3>Approximate</h3><ul><li>The buildings of 1976 are an estimate: two buildings in three have no date.</li><li>The shape of the plumes, the swell and the lighting are schematic.</li><li>The dome has changed since 1976.</li></ul></div>
+</div>
+<div class="diverge">
+<h3>Where sources disagree, both values are given</h3>
+<ul>
+<li>Evacuees: 72,000 according to the Smithsonian, 73,600 according to other sources.</li>
+<li>Earthquakes on 24 August: 1,257 according to the Smithsonian, 1,527 according to the IPGP.</li>
+<li>End of the evacuation: decided on 18 November, effective on 1 December.</li>
+<li>Vieux-Fort: evacuated according to the Smithsonian, allowed to stay according to the Trois-Rivières town hall.</li>
+</ul>
+</div>
+<a class="act end" href="soufriere-1976.html?view=home&amp;lang=en"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>Explore the terrain in 3D</a>
+</div>
+</section>
+<section id="plus-loin">
+<div class="wrap">
+<h2 class="sec-h disp"><span>Further reading</span></h2>
+<p class="intro">Places where the history of La Soufrière can be visited, and the websites that document it. Check opening times and whether a place is open before you go.</p>
+<div class="more">
+<div>
+<h3>Places to visit</h3>
+<ul>
+<li><h4>Fort Delgrès, Basse-Terre</h4><p>The former Fort Saint-Charles, where the observatory withdrew during the 1976 evacuation. Its great powder magazine houses a permanent exhibition on the events of 1976, according to a tourist guide and a 2017 document from the Guadeloupe education authority.</p><a class="quiet" href="https://www.guide-tourisme-france.com/VISITER/fort-louis-delgres--basse-terre-17922.htm" rel="noopener" target="_blank">The fort’s page on Guide Tourisme France</a></li>
+<li><h4>‘Souffle de cendres, 1976-2026, mémoires d’un volcan’, Saint-Claude</h4><p>An immersive exhibition created for the fiftieth anniversary, told from the point of view of the displaced residents. The exact venue and dates could not be confirmed here.</p><a class="quiet" href="https://la1ere.franceinfo.fr/culture/exposition?r=guadeloupe" rel="noopener" target="_blank">La 1ère exhibitions section</a></li>
+<li><h4>Maison du volcan, Bains Jaunes</h4><p>Closed, according to a document from the Guadeloupe National Park. Bains Jaunes is still the start of the trail to the summit.</p><a class="quiet" href="https://geotrek.guadeloupe-parcnational.fr/api/en/treks/1573/la-soufriere-par-lechelle.pdf" rel="noopener" target="_blank">Trail sheet, National Park</a></li>
+</ul>
+</div>
+<div>
+<h3>On the web</h3>
+<ul>
+<li><h4>The archive gathered by François Beauducel, IPGP</h4><p>The richest collection online: the 1976 Smithsonian bulletins, some sixty press cuttings, J. de Vanssay’s thesis and the Tazieff report of July 1976.</p><a class="quiet" href="https://www.ipgp.fr/~beaudu/soufriere/forum76.html" rel="noopener" target="_blank">À propos de la polémique « Soufrière 1976 »</a></li>
+<li><h4>SOUFRIÈRE_50, IPGP</h4><p>The international conference for the fiftieth anniversary, 5 to 10 July 2026 in Saint-Claude and Basse-Terre, with a programme open to the public.</p><a class="quiet" href="https://www.ipgp.fr/en/news-and-agenda/news/soufriere_50-a-week-to-revisit-fifty-years-of-scientific-progress-and-meet-the-challenges-of-21st-century-volcanology/" rel="noopener" target="_blank">Presentation on ipgp.fr</a></li>
+<li><h4>‘La Soufrière et son histoire’, Société d’histoire de la Guadeloupe</h4><p>A 1978 article that goes back to the first descriptions of the volcano, in the 17th century.</p><a class="quiet" href="https://www.erudit.org/fr/revue/bshg/1978/v/n37/1043915ar.pdf" rel="noopener" target="_blank">Read on Érudit</a></li>
+<li><h4>RCI Guadeloupe</h4><p>The account ‘Tranches d’histoires : l’éruption volcanique de 1976’ and residents’ testimonies collected for the fiftieth anniversary.</p><a class="quiet" href="https://rci.fm/guadeloupe/infos/Societe/TRANCHES-DHISTOIRES-leruption-volcanique-de-1976" rel="noopener" target="_blank">Read on rci.fm</a></li>
+<li><h4>DEAL Guadeloupe</h4><p>The official fact sheet on volcanic risk in Guadeloupe.</p><a class="quiet" href="https://www.guadeloupe.developpement-durable.gouv.fr/IMG/pdf/rn_volcan.pdf" rel="noopener" target="_blank">Open the fact sheet</a></li>
+<li><h4>VertigO journal, 2020</h4><p>An analysis of the 1976 crisis and of how it is remembered, including fifty years of controversy.</p><a class="quiet" href="https://www.erudit.org/en/revue/vertigo/2020/v20/n3/1079346ar.pdf" rel="noopener" target="_blank">Read on Érudit</a></li>
+<li><h4>Smithsonian, Global Volcanism Program</h4><p>The scientific profile of the volcano and the history of its eruptions.</p><a class="quiet" href="https://volcano.si.edu/volcano.cfm?vn=360060" rel="noopener" target="_blank">Open the fact sheet</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<button aria-label="Back to top" class="totop" id="toTop" title="Back to top"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 5l7 7-1.6 1.6L13.1 9.3V20h-2.2V9.3l-4.3 4.3L5 12z"></path></svg></button>
+<footer><div class="wrap foot"><a class="sig" href="https://xgueret.tipunchlabs.fr/" rel="noopener" target="_blank"><img alt="TiPunchLabs logo" height="190" src="tipunchlabs-encre.png" width="240"/><span><em>A TiPunchLabs creation</em></span></a><p class="legal">Documentary project for educational purposes. Data from IGN (Licence Ouverte Etalab 2.0), EMODnet Bathymetry, INSEE, © OpenStreetMap contributors. The press archives remain the property of their publishers. The full list of sources and approximations is given in the reconstruction, under the ‘Sources’ button.</p></div></footer>
+<script id="str" type="application/json">{"read": "<b>{v}</b> earthquakes over the whole month of {l}. This is a monthly total, not a measurement for {w}.", "h": "Earthquakes recorded per month", "unit": "November 1975 to March 1977. One bar = one whole month. Source: OVSG-IPGP.", "aug": "<b>5,989</b> earthquakes over the whole month of August 1976. This is a monthly total, not a measurement for 15 August.", "first": "25 November 1975"}</script>
+<script>
+  const STR = JSON.parse(document.getElementById('str').textContent);
+  // Same placement rule as the 3D page: 1 unit of the drawing = 1/1000 of the tangent of the view angle,
+  // so the reconstruction can open on this exact view.
+  function homeGeom(W, H) {
+    var wide = W / H > 1.2, u = Math.min(W / 0.34, H / 0.281);
+    return { u: u, cx: W * (wide ? 0.64 : 0.5), cy: H * (wide ? 0.64 : 0.62) };
+  }
+  const hero = document.getElementById('hero'), art = document.getElementById('art');
+  function place() {
+    // window width, not the hero's: a scrollbar must not shift the drawing relative to the 3D page
+    const g = homeGeom(window.innerWidth, hero.clientHeight), s = g.u / 1000;
+    art.style.width = (900 * s) + 'px'; art.style.left = (g.cx + (-450) * s) + 'px'; art.style.top = (g.cy + (-170) * s) + 'px';
+  }
+  place(); addEventListener('resize', place);
+
+  // Entering the reconstruction: back to the opening screen if needed, clear the words, then open the same view in 3D
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a[href*="view=home"]').forEach((a) => a.addEventListener('click', (ev) => {
+    if (still || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault();
+    const away = scrollY > 40;
+    if (away) scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => { hero.classList.add('leaving'); setTimeout(() => { location.href = a.href; }, 340); }, away ? 520 : 0);
+  }));
+  addEventListener('pageshow', () => hero.classList.remove('leaving'));
+
+  // Motion: reveal blocks as they are reached; neighbours in a row follow one another
+  const REVEAL = '.intro, .pas, .side, .lead-in, .front, .clips li, .fine, .pair figure, .three > div, .diverge, .more > div > h3, .more li, #methode .end';
+  document.querySelectorAll(REVEAL).forEach((e) => e.setAttribute('data-reveal', ''));
+  document.querySelectorAll('.pair, .three').forEach((row) => [...row.children].forEach((c, i) => c.style.setProperty('--d', (i * 0.1) + 's')));
+  const seen = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+  document.querySelectorAll('[data-reveal], .sec-h, main > section, .seis').forEach((e) => seen.observe(e));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
+  // Scroll hint at the top, back-to-top button further down
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    hero.classList.toggle('scrolled', scrollY > 60);
+    toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
+
+  // The chart follows the reading: the month of the passage in view is highlighted, with its sourced monthly total
+  const bars = [...document.querySelectorAll('#side .b')], read = document.getElementById('read');
+  function show(m, when) {
+    let b = null;
+    bars.forEach(x => { const on = x.dataset.m === m; x.classList.toggle('on', on); if (on) b = x; });
+    if (b) read.innerHTML = STR.read.replace('{v}', b.dataset.v).replace('{l}', b.dataset.l).replace('{w}', when);
+  }
+  const pas = [...document.querySelectorAll('.pas')];
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) {
+      pas.forEach(p => p.classList.toggle('on', p === e.target));
+      show(e.target.dataset.m, e.target.querySelector('time').textContent);
+    }
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  pas.forEach(p => io.observe(p));
+  show('1975-11', STR.first);
+  // Narrow screens: the chart sits right after the evacuation passage, August highlighted
+  const inl = document.querySelector('.chart-inline'), svg = document.querySelector('#side .seis').cloneNode(true);
+  svg.querySelectorAll('.b').forEach(b => b.classList.toggle('on', b.dataset.m === '1976-08'));
+  inl.innerHTML = `<h3>${STR.h}</h3><p class="unit">${STR.unit}</p>`;
+  inl.appendChild(svg);
+  inl.insertAdjacentHTML('beforeend', `<p class="read">${STR.aug}</p>`);
+</script>
+</body>
+</html>
