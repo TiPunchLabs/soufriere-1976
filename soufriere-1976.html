@@ -193,14 +193,15 @@
   .title, .controls, #nav, #side, #caption { transition: opacity .5s ease-out var(--d, 0s), transform .6s cubic-bezier(.22, .68, .28, 1) var(--d, 0s); }
   #arrive, #labels { transition: opacity .5s ease; }
   .title { --d: 0s; } #nav { --d: .06s; } #side { --d: .12s; } #caption { --d: .18s; } .controls { --d: .24s; }
-  body.entering .title, body.entering .controls, body.entering #nav, body.entering #side, body.entering #caption { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  body.entering .title, body.entering .controls, body.entering #side, body.entering #caption { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  body.entering #nav { opacity: 0; --rise: 14px; pointer-events: none; }
   body.entering #arrive, body.entering #labels { opacity: 0; pointer-events: none; }
   /* same quick cross-fade between pages as on the homepage */
   @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: .18s ease-in both vt-out; }
-    ::view-transition-new(root) { animation: .32s ease-out both vt-in; }
-    @keyframes vt-out { to { opacity: 0; } }
+    /* the old page stays opaque under the incoming one: no dark canvas showing through mid-fade */
+    ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { animation: .32s ease-out both vt-in; mix-blend-mode: normal; }
     @keyframes vt-in { from { opacity: 0; } }
   }
   #loading.quick { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
@@ -214,6 +215,12 @@
   body.arrive #arrive { display: flex; }
   .views, #navHint { transition: opacity .5s; }
   body.arrive #side, body.arrive #caption, body.arrive .views, body.arrive #navHint, body.arrive #toast { opacity: 0; pointer-events: none; }
+  /* zoom buttons: at the right edge while the side panels are hidden, sliding left of them as they appear (same delay as #side) */
+  #nav, #navHint { transform: translate(var(--slide, 0px), var(--rise, 0px)); }
+  #nav { transition-delay: var(--d, 0s), .12s; }
+  #navHint { transition: opacity .5s, transform .6s cubic-bezier(.22, .68, .28, 1) .12s; }
+  @media (min-width: 761px) { body.arrive #nav, body.arrive #navHint { --slide: 306px; } }
+  @media (prefers-reduced-motion: reduce) { #nav, #navHint { transition-property: opacity; } }
   @media (max-width: 760px) { #arrive { bottom: calc(118px + env(safe-area-inset-bottom)); font-size: 12.5px; white-space: normal; width: calc(100vw - 16px); } }
   /* Primary action of the arrival: sulfur plate, larger, a drawn play mark outside the translated text */
   #btnChrono { flex: none; height: 44px; padding: 0 18px 0 14px; gap: 10px; background: var(--sulfur); border: 2px solid var(--ink); color: var(--ink);
@@ -271,6 +278,7 @@
     #chart { height: 84px; }
     #nav { right: 282px; }
     #navHint { right: 328px; }
+    body.arrive #nav, body.arrive #navHint { --slide: 266px; }
     #toast { right: 282px; }
     #caption { width: min(430px, calc(100vw - 300px)); padding: 10px 14px; }
     #capText { font-size: 12.5px; max-height: 24vh; overflow: auto; }
