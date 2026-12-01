@@ -623,7 +623,7 @@
   /** Mark every leaf reading cell under `root` that is not excluded. */
   function mark(root, exclude) {
     load();
-    if (anchor && root.contains(anchor)) close(false);
+    if (anchor && (root.contains(anchor) || !anchor.isConnected)) close(false);   // the cell was just rewritten
     const cells = [root, ...root.querySelectorAll(BLOCKS.join(','))].filter(el => BLOCKS.includes(el.tagName) && isLeaf(el));
     for (const c of cells) if (!c.closest(SKIP_TEXT) && !(exclude && c.closest(exclude))) markCell(c);
   }
