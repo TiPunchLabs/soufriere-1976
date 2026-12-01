@@ -221,6 +221,8 @@
   #navHint { transition: opacity .5s, transform .6s cubic-bezier(.22, .68, .28, 1) .12s; }
   @media (min-width: 761px) { body.arrive #nav, body.arrive #navHint { --slide: 306px; } }
   @media (prefers-reduced-motion: reduce) { #nav, #navHint { transition-property: opacity; } }
+  /* hidden at once under the loader: no ghost of the buttons fading or sliding while the paper dissolves */
+  body.entering #nav, body.entering #navHint { transition: none; }
   @media (max-width: 760px) { #arrive { bottom: calc(118px + env(safe-area-inset-bottom)); font-size: 12.5px; white-space: normal; width: calc(100vw - 16px); } }
   /* Primary action of the arrival: sulfur plate, larger, a drawn play mark outside the translated text */
   #btnChrono { flex: none; height: 44px; padding: 0 18px 0 14px; gap: 10px; background: var(--sulfur); border: 2px solid var(--ink); color: var(--ink);
