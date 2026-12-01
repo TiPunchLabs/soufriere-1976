@@ -215,6 +215,17 @@
   .views, #navHint { transition: opacity .5s; }
   body.arrive #side, body.arrive #caption, body.arrive .views, body.arrive #navHint, body.arrive #toast { opacity: 0; pointer-events: none; }
   @media (max-width: 760px) { #arrive { bottom: calc(118px + env(safe-area-inset-bottom)); font-size: 12.5px; white-space: normal; width: calc(100vw - 16px); } }
+  /* Primary action of the arrival: sulfur plate, larger, a drawn play mark outside the translated text */
+  #btnChrono { flex: none; height: 44px; padding: 0 18px 0 14px; gap: 10px; background: var(--sulfur); border: 2px solid var(--ink); color: var(--ink);
+    font-size: 15px; font-weight: 600; white-space: nowrap; }
+  #btnChrono::before { content: ""; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  #btnChrono:hover { background: var(--ink); color: var(--panel); }
+  #btnChrono:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #btnChrono.cue { animation: chrono-cue 1.4s cubic-bezier(.22, .68, .28, 1) 1; }
+    @keyframes chrono-cue { 0% { box-shadow: 0 0 0 0 rgba(239, 197, 48, .9); } 100% { box-shadow: 0 0 0 16px rgba(239, 197, 48, 0); } }
+  }
+  @media (max-width: 760px) { #btnChrono { padding: 0 14px 0 12px; font-size: 14px; } }
 
   @media (max-width: 760px) {
     .title { top: 10px; left: 12px; max-width: calc(100vw - 168px); }
@@ -1836,8 +1847,19 @@ async function init() {
       });
     }
   }
+  // Arrival settled: focus « Lancer la chronologie » and pulse it once, until the first interaction
+  const cueChrono = () => {
+    if (!homeView || q.has('bare') || document.activeElement !== document.body) return;
+    const b = $('btnChrono'), ac = new AbortController();
+    b.focus({ preventScroll: true });
+    if (REDUCED_MOTION) return;
+    const stop = () => { b.classList.remove('cue'); ac.abort(); };
+    for (const e of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(e, stop, { capture: true, signal: ac.signal });
+    b.addEventListener('animationend', stop, { signal: ac.signal });
+    b.classList.add('cue');
+  };
   const ld = document.getElementById('loading');
-  if (REDUCED_MOTION || q.has('bare')) ld.classList.add('done');
+  if (REDUCED_MOTION || q.has('bare')) { ld.classList.add('done'); cueChrono(); }
   else {
     // Let the scene draw twice under the paper, then lift the paper: matched view dissolves, any other view fades quickly
     const cls = q.get('view') === 'home' ? 'reveal' : 'quick';
@@ -1846,6 +1868,7 @@ async function init() {
       ld.classList.add(cls);
       setTimeout(() => document.body.classList.remove('entering'), cls === 'reveal' ? 1100 : 250);
       setTimeout(() => ld.classList.add('done'), cls === 'reveal' ? 1500 : 400);
+      setTimeout(cueChrono, cls === 'reveal' ? 1600 : 750);   // after the 0.5 s fade-in of the arrival panel
     }));
   }
   renderer.setAnimationLoop(frame);
@@ -2003,6 +2026,7 @@ function enterHome() {
 function leaveHome() {
   if (!homeView) return;
   homeView = false;
+  if (document.activeElement === $('btnChrono')) $('btnChrono').blur();   // keyboard shortcuts read events targeted at the body
   document.body.classList.remove('arrive');
   if (REDUCED_MOTION) applyHome(0); else homeEase = 1;
   syncCamStateFromCamera();
@@ -2196,8 +2220,9 @@ function setupUI() {
   window.addEventListener('keydown', (ev) => {
     if (dlg.open) return;
     if (ev.code === 'Space' && ev.target === document.body) { ev.preventDefault(); togglePlay(); }
-    if (ev.key === 'ArrowRight' && ev.target === document.body) jump(1);
-    if (ev.key === 'ArrowLeft' && ev.target === document.body) jump(-1);
+    const free = ev.target === document.body || ev.target === $('btnChrono');   // arrows keep working while the arrival button holds focus
+    if (ev.key === 'ArrowRight' && free) jump(1);
+    if (ev.key === 'ArrowLeft' && free) jump(-1);
   });
 }
 function togglePlay() {
