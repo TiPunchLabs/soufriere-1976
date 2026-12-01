@@ -215,12 +215,24 @@
   body.arrive #arrive { display: flex; }
   .views, #navHint { transition: opacity .5s; }
   body.arrive #side, body.arrive #caption, body.arrive .views, body.arrive #navHint, body.arrive #toast { opacity: 0; pointer-events: none; }
-  /* zoom buttons: at the right edge while the side panels are hidden, sliding left of them as they appear (same delay as #side) */
-  #nav, #navHint { transform: translate(var(--slide, 0px), var(--rise, 0px)); }
-  #nav { transition-delay: var(--d, 0s), .12s; }
-  #navHint { transition: opacity .5s, transform .6s cubic-bezier(.22, .68, .28, 1) .12s; }
-  @media (min-width: 761px) { body.arrive #nav, body.arrive #navHint { --slide: 306px; } }
-  @media (prefers-reduced-motion: reduce) { #nav, #navHint { transition-property: opacity; } }
+  /* zoom buttons: at the right edge while the side panels are hidden (arrival). On desktop they slide left first and the panels
+     fade in once they are there; on the way back the panels fade out first. `translate` carries the slide, `transform` the rise. */
+  #nav, #navHint { transform: translateY(var(--rise, 0px)); translate: var(--slide, 0px) 0; }
+  @media (min-width: 761px) {
+    body.arrive #nav, body.arrive #navHint { --slide: 306px; }
+    #nav { transition: opacity .5s ease-out var(--d, 0s), transform .6s cubic-bezier(.22, .68, .28, 1) var(--d, 0s), translate .45s cubic-bezier(.22, .68, .28, 1); }
+    #navHint { transition: opacity .4s ease-out .45s, translate .45s cubic-bezier(.22, .68, .28, 1); }
+    #side > * { transition: opacity .4s ease-out .45s; }
+    body.arrive #nav { transition-delay: var(--d, 0s), var(--d, 0s), .25s; }
+    body.arrive #navHint { transition: opacity .25s, translate .45s cubic-bezier(.22, .68, .28, 1) .25s; }
+    body.arrive #side > * { opacity: 0; pointer-events: none; transition: opacity .25s ease-out; }
+  }
+  @media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+    #nav { transition: opacity .5s ease-out var(--d, 0s); }
+    #navHint { transition: opacity .5s; }
+    #side > * { transition-delay: 0s; }
+    body.arrive #nav, body.arrive #navHint { transition: opacity .25s, translate 0s .25s; }
+  }
   /* hidden at once under the loader: no ghost of the buttons fading or sliding while the paper dissolves */
   body.entering #nav, body.entering #navHint { transition: none; }
   @media (max-width: 760px) { #arrive { bottom: calc(118px + env(safe-area-inset-bottom)); font-size: 12.5px; white-space: normal; width: calc(100vw - 16px); } }
