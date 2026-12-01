@@ -225,6 +225,7 @@
     #side > * { transition: opacity .4s ease-out .45s; }
     body.arrive #nav { transition-delay: var(--d, 0s), var(--d, 0s), .25s; }
     body.arrive #navHint { transition: opacity .25s, translate .45s cubic-bezier(.22, .68, .28, 1) .25s; }
+    #navHint.off { transition: opacity .5s; }
     body.arrive #side > * { opacity: 0; pointer-events: none; transition: opacity .25s ease-out; }
   }
   @media (min-width: 761px) and (prefers-reduced-motion: reduce) {
