@@ -1847,19 +1847,8 @@ async function init() {
       });
     }
   }
-  // Arrival settled: focus « Lancer la chronologie » and pulse it once, until the first interaction
-  const cueChrono = () => {
-    if (!homeView || q.has('bare') || document.activeElement !== document.body) return;
-    const b = $('btnChrono'), ac = new AbortController();
-    b.focus({ preventScroll: true });
-    if (REDUCED_MOTION) return;
-    const stop = () => { b.classList.remove('cue'); ac.abort(); };
-    for (const e of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(e, stop, { capture: true, signal: ac.signal });
-    b.addEventListener('animationend', stop, { signal: ac.signal });
-    b.classList.add('cue');
-  };
   const ld = document.getElementById('loading');
-  if (REDUCED_MOTION || q.has('bare')) { ld.classList.add('done'); cueChrono(); }
+  if (REDUCED_MOTION || q.has('bare')) ld.classList.add('done');
   else {
     // Let the scene draw twice under the paper, then lift the paper: matched view dissolves, any other view fades quickly
     const cls = q.get('view') === 'home' ? 'reveal' : 'quick';
@@ -1868,8 +1857,28 @@ async function init() {
       ld.classList.add(cls);
       setTimeout(() => document.body.classList.remove('entering'), cls === 'reveal' ? 1100 : 250);
       setTimeout(() => ld.classList.add('done'), cls === 'reveal' ? 1500 : 400);
-      setTimeout(cueChrono, cls === 'reveal' ? 1600 : 750);   // after the 0.5 s fade-in of the arrival panel
     }));
+  }
+  // Arrival cue: once the panel is actually visible, focus « Lancer la chronologie » and pulse it once.
+  // The visitor's first interaction, before or during the cue, cancels it for good.
+  if (homeView && !q.has('bare')) {
+    const arrive = $('arrive'), chrono = $('btnChrono'), ac = new AbortController();
+    let pending = true;
+    const end = () => { pending = false; chrono.classList.remove('cue'); ac.abort(); };
+    const tryCue = () => {
+      if (!pending || !homeView || document.body.classList.contains('entering') || !ld.classList.contains('done')
+        || getComputedStyle(arrive).opacity !== '1') return;
+      pending = false;
+      if (document.activeElement === document.body) chrono.focus({ preventScroll: true });
+      if (REDUCED_MOTION) { end(); return; }
+      chrono.addEventListener('animationend', end, { signal: ac.signal });
+      chrono.classList.add('cue');
+    };
+    for (const e of ['pointerdown', 'keydown', 'wheel', 'touchstart']) window.addEventListener(e, end, { capture: true, passive: true, signal: ac.signal });
+    arrive.addEventListener('transitionend', (ev) => { if (ev.propertyName === 'opacity') tryCue(); }, { signal: ac.signal });
+    // fallback when no transitionend arrives (loader lifted after the fade, transition skipped): poll for a bounded time
+    const t0 = performance.now(), poll = setInterval(() => { tryCue(); if (!pending || performance.now() - t0 > 15000) clearInterval(poll); }, 200);
+    tryCue();
   }
   renderer.setAnimationLoop(frame);
 }
