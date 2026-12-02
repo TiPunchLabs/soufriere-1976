@@ -967,14 +967,16 @@ button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
   // Narrow screens: the section menu opens from the burger; it closes on Escape (focus back on the button),
   // on a chosen link, on a tap outside, when focus leaves it, and when the screen widens. The page keeps scrolling.
   const bar = document.querySelector('.top'), burger = document.getElementById('burger');
-  const isOpen = () => bar.classList.contains('open');
-  function setMenu(open) { bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); }
+  const isOpen = () => bar.classList.contains('open'), menu = document.getElementById('topMenu'), narrow = matchMedia('(max-width: 860px)');
+  // inert at once on close: the links leave the tab order and the accessibility tree while the panel still fades out
+  function setMenu(open) { bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); menu.inert = narrow.matches && !open; }
+  setMenu(false);
   burger.addEventListener('click', () => setMenu(!isOpen()));
-  document.getElementById('topMenu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); } });
   bar.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false); });
   document.addEventListener('pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) setMenu(false); });   // pointerdown: iOS sends no click from plain text
-  matchMedia('(max-width: 860px)').addEventListener('change', (e) => { if (!e.matches) setMenu(false); });
+  narrow.addEventListener('change', () => setMenu(false));
 
 
   // The chart follows the reading: the month of the passage in view is highlighted, with its sourced monthly total
