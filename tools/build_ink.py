@@ -466,6 +466,7 @@ PAGE = f"""<!doctype html>
   svg.querySelectorAll('.b').forEach(b => b.classList.toggle('on', b.dataset.m === '1976-08'));
   inl.innerHTML = `<h3>${{STR.h}}</h3><p class="unit">${{STR.unit}}</p>`;
   inl.appendChild(svg);
+  seen.observe(svg);
   inl.insertAdjacentHTML('beforeend', `<p class="read">${{STR.aug}}</p>`);
 </script>
 </body>
