@@ -1,5 +1,7 @@
 # Architecture
 
+🇬🇧 **English** | 🇫🇷 [Français](architecture.fr.md) | 🇪🇸 [Español](architecture.es.md)
+
 ## Overview
 
 ```

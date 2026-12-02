@@ -1,5 +1,7 @@
 # Generator scripts
 
+🇬🇧 **English** | 🇫🇷 [Français](README.fr.md) | 🇪🇸 [Español](README.es.md)
+
 Scripts that produced the embedded data, the engraving and the generated pages. They were
 written as one-off passes during design sessions and are kept here for traceability. Most read
 and write paths relative to their working directory; check the arguments at the top of each
