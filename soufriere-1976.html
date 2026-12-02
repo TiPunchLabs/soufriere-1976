@@ -221,8 +221,11 @@
   #loading i::after { content: ""; position: absolute; inset: 0; width: 40%; background: #efc530; animation: load 1.1s ease-in-out infinite alternate; }
   @keyframes load { from { transform: translateX(-10%); } to { transform: translateX(160%); } }
   @media (prefers-reduced-motion: reduce) { #loading i::after { animation: none; } }
+  /* Failure: the message grows upward from above the retry button, both on ivory over the engraving */
   #loading.failed i { display: none; }
-  #loading button { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); padding: 6px 16px; font: 500 14px Barlow, sans-serif; }
+  #loading.failed p { left: 50%; right: auto; bottom: 70px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 6px 12px; background: #f3ecdc; }
+  #loading button { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 6px 16px; font: 500 14px Barlow, sans-serif; background: #f3ecdc; }
+  #loading button:hover { background: #14110f; color: #f3ecdc; }
   #loading p { position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; text-align: center; color: #14110f; font: 500 14px Barlow, sans-serif; letter-spacing: .04em; }
   #arrive { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); display: none; align-items: center; gap: 12px; padding: 8px 8px 8px 16px;
     font-size: 13.5px; white-space: nowrap; z-index: 4; }
@@ -882,13 +885,13 @@ const toW = (xk, yk, hm) => new THREE.Vector3(xk * KM, hm * VS, -yk * KM);
 const DATA_URL = { geo: 'data/geo.355badd005.json', bin: 'data/geo.dded55a873.bin' };
 // A transfer that receives no byte for STALL_MS fails; a slow one that keeps progressing is never cut.
 const STALL_MS = 20000;
-async function getData(url, as) {
+async function getData(url, as, fresh) {
   const ac = new AbortController();
   let timer;
   const arm = () => { clearTimeout(timer); timer = setTimeout(() => ac.abort(new Error(`${url}: stalled`)), STALL_MS); };
   arm();
   try {
-    const r = await fetch(url, { signal: ac.signal });
+    const r = await fetch(url, { signal: ac.signal, cache: fresh ? 'reload' : 'default' });
     if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
     const rd = r.body.getReader(), parts = [];
     let n = 0;
@@ -912,13 +915,14 @@ function showLoadFailure(msg, onRetry) {
   };
   b.focus();
 }
-// Any failure (HTTP error, offline, invalid JSON, stall) waits for the visitor's retry; only failed files are fetched again.
+// Any failure (HTTP error, offline, invalid JSON, stall) waits for the visitor's retry; only failed files are fetched again,
+// bypassing the HTTP cache: /data/* is served immutable, error responses included, so a cached failure must not come back.
 let retryWait = null;
 const waitRetry = (err) => {
   console.warn(err);
   return retryWait ||= new Promise((res) => showLoadFailure('Le relief n’a pas pu être chargé. Vérifiez la connexion, puis réessayez.', () => { retryWait = null; res(); }));
 };
-async function fetchData(url, as) { for (;;) { try { return await getData(url, as); } catch (e) { await waitRetry(e); } } }
+async function fetchData(url, as) { for (let k = 0; ; k++) { try { return await getData(url, as, k > 0); } catch (e) { await waitRetry(e); } } }
 const GEO_BIN = fetchData(DATA_URL.bin, 'arrayBuffer');
 const GEO = await fetchData(DATA_URL.geo, 'json');
 const OSM = GEO.osm;
@@ -3206,7 +3210,9 @@ window.addEventListener('resize', onResize);
 
 init().catch((e) => {
   console.error(e);
-  showLoadFailure('La scène 3D n’a pas pu démarrer. Réessayez.', () => location.reload());
+  // refresh both data files in the HTTP cache first (a corrupt immutable copy would come back on reload)
+  showLoadFailure('La scène 3D n’a pas pu démarrer. Réessayez.', () => Promise.allSettled(Object.values(DATA_URL)
+    .map((u) => fetch(u, { cache: 'reload' }).then((r) => r.arrayBuffer()))).then(() => location.reload()));
 });
 </script>
 </body>
