@@ -3073,8 +3073,14 @@ const drawnKey = new Float64Array(17).fill(NaN);
 // below these steps a change is invisible: 2 cm of camera travel (eased moves converge slowly), tiny angles
 const DRAW_EPS = [2e-4, 2e-4, 2e-4, 1e-5, 1e-5, 1e-5, 1e-5, 2e-4, 2e-4, 2e-4, 1e-4, 1e-2, 1e-5, 1e-4, 1e-3, 0.5, 1e-4];
 let activeUntil = 0;
-if (LITE) for (const e of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'touchmove', 'resize', 'click'])
-  window.addEventListener(e, () => { activeUntil = performance.now() + 1500; }, { capture: true, passive: true });
+if (LITE) {
+  const wake = () => { activeUntil = performance.now() + 1500; };
+  for (const e of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'touchmove', 'resize', 'click', 'pageshow'])
+    window.addEventListener(e, wake, { capture: true, passive: true });
+  // back from another tab or app, or after the GPU dropped the context: draw again even if nothing moved
+  document.addEventListener('visibilitychange', wake);
+  canvas.addEventListener('webglcontextrestored', wake);
+}
 function mustDraw(force) {
   const p = camera.position, q = camera.quaternion, g = controls.target, l = sun.position, v = camera.view;
   const k = [p.x, p.y, p.z, q.x, q.y, q.z, q.w, g.x, g.y, g.z, camera.fov, v && v.enabled ? v.offsetX + 1e4 * v.offsetY : 0,
