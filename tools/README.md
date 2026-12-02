@@ -31,6 +31,16 @@ patched page fails or duplicates code.
 | `i18n/` | EN / ES dictionaries (`en.json`, `es.json`, `tr.json`) and their builders |
 | `cdp_test.py` | Headless Chrome screenshots and page-error report over CDP |
 
+## Data files of the 3D page
+
+`soufriere-1976.html` no longer embeds its geographic data. `split_data.py` (one-off pass, not
+idempotent) moved the `dem`, `osm`, `roads`, `communes` and `wide` JSON blocks into
+`data/geo.<hash>.json` (same JSON; each base64 gzip blob replaced by `{"bin": [offset, length]}`)
+and `data/geo.<hash>.bin` (the gzip blobs, byte for byte). The page preloads both from `<head>`
+and `_headers` serves `/data/*` as immutable. The page passes above read the embedded blocks:
+they predate this split. To change the data, regenerate both files, then update the two names
+in the page (`DATA_URL` and the two `preload` links).
+
 ## Glossary (« Lexique »)
 
 `glossary.json` is the single source of the glossary (FR reference, EN/ES, match forms, sources).

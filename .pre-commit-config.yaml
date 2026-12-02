@@ -1,6 +1,9 @@
 ---
 # Base hooks (project-init standard). No large-file hook: soufriere-1976.html
-# embeds the terrain grids (~1.8 MB) on purpose.
+# embeds the translations and the glossary on purpose.
+# data/: generated, fingerprinted files (tools/split_data.py);
+# a hook edit would break their hash.
+exclude: ^data/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

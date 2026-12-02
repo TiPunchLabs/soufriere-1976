@@ -19,7 +19,9 @@ pre-commit run --all-files                      # base hooks
 index.html              homepage FR (source of truth for the EN/ES copies)
 index.en.html           homepage EN (generated from index.html + translations)
 index.es.html           homepage ES
-soufriere-1976.html     3D page; embeds DEM, commune rasters and i18n JSON blocks
+soufriere-1976.html     3D page; embeds the i18n and glossary JSON blocks
+data/                   3D page geographic data: geo.<hash>.json + geo.<hash>.bin (tools/split_data.py)
+_headers                Netlify headers: /data/* immutable
 gravure.svg             engraving computed from the terrain (homepage viewpoint)
 vue-*.jpg               method figures
 doc/                    architecture and development notes
