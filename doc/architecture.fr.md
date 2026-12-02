@@ -13,7 +13,7 @@ index(.en|.es).html ──"Explorer le relief en 3D"──► soufriere-1976.htm
 
 Deux pages statiques, aucune logique serveur. La page 3D charge ses données géographiques depuis deux
 fichiers à empreinte dans `data/` (préchargés, mis en cache comme immuables) ; les traductions et le
-lexique restent dans le HTML.
+glossaire restent dans le HTML.
 
 ## Pages
 

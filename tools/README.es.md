@@ -4,7 +4,7 @@
 
 Scripts que produjeron los datos incluidos, el grabado y las páginas generadas. Se escribieron
 como pasadas puntuales durante las sesiones de diseño y se conservan aquí por trazabilidad. La
-mayoría lee y escribe rutas relativas a su directorio de trabajo; compruebe los argumentos al
+mayoría lee y escribe rutas relativas a su directorio de trabajo; comprobar los argumentos al
 principio de cada script antes de volver a ejecutarlo. Dependencias: Python 3 con `numpy`, `scipy`, `Pillow`; `beautifulsoup4` para `i18n_home.py`; `websockets` para `cdp_test.py`.
 
 ## Preparación de datos
@@ -39,7 +39,7 @@ página ya parcheada falla o duplica código.
 idempotente) trasladó los bloques JSON `dem`, `osm`, `roads`, `communes` y `wide` a
 `data/geo.<hash>.json` (mismo JSON; cada blob gzip en base64 sustituido por `{"bin": [offset, length]}`)
 y `data/geo.<hash>.bin` (los blobs gzip, byte a byte). La página precarga ambos desde `<head>` y
-`_headers` sirve `/data/*` como inmutable. Las pasadas sobre las páginas anteriores leen los bloques
+`_headers` sirve `/data/*` como inmutable. Las pasadas sobre las páginas indicadas más arriba leen los bloques
 incluidos: son anteriores a esta separación. Para cambiar los datos, regenerar ambos archivos y
 después actualizar los dos nombres en la página (`DATA_URL` y los dos enlaces `preload`).
 
