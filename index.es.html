@@ -44,6 +44,9 @@
   .langs { display: inline-flex; gap: 6px; font-weight: 600; }
   .langs a { padding: 4px 4px; }
   .langs a[aria-current="true"] { background: var(--sulfur); }
+  /* section menu: inline in the bar on wide screens, behind a burger button on narrow screens (with JS) */
+  .menu { display: contents; }
+  .burger, .menu-top { display: none; }
   .mast { position: absolute; z-index: 2; left: var(--pad); top: clamp(40px, 5.5svh, 64px); right: var(--pad); }
   .presents { margin: 0; display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 clamp(19px, 2.1vw, 30px)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0; }
   .presents img { width: clamp(40px, 4.4vw, 64px); height: auto; display: block; }
@@ -199,9 +202,39 @@
   @media (prefers-reduced-motion: reduce) { .down i { animation: none; } }
   @media (max-width: 860px) {
     body { font-size: 18.5px; }
-    /* narrow screens: the page is read by scrolling, so the bar keeps the language switch only */
-    .top { justify-content: flex-end; padding-top: 12px; font-size: 14px; }
-    .top > a { display: none; }
+    /* narrow screens: the section links fold behind a burger button; without JS they wrap in the bar, above the masthead */
+    .top { justify-content: flex-end; flex-wrap: wrap; row-gap: 2px; padding-top: 12px; font-size: 14px; }
+    html:not(.js) .top { background: var(--paper); padding-bottom: 6px; }
+    html:not(.js) .mast { top: 90px; }
+    /* with JS: the burger stays at the top right at any scroll position (framed once the opening screen is left); the menu
+       unrolls from the top of the screen, its items follow one another; its first entry leads back to the top (it replaces the
+       floating back-to-top button, hidden on narrow screens) */
+    html.js .top { z-index: 9; padding: 4px calc(var(--pad) - 11px) 0 var(--pad); }
+    html.js .burger { display: block; position: fixed; z-index: 2; top: calc(8px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+      width: 44px; height: 44px; padding: 0; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; transition: box-shadow .25s ease; }
+    html.js .hero.scrolled .burger { box-shadow: inset 0 0 0 2px var(--ink); }
+    .burger i { position: absolute; left: 11px; top: 21px; width: 22px; height: 2px; background: currentColor;
+      transition: transform .32s cubic-bezier(.22, .68, .28, 1), opacity .2s ease; }
+    .burger i:nth-child(1) { transform: translateY(-7px); }
+    .burger i:nth-child(3) { transform: translateY(7px); }
+    .open .burger i:nth-child(1) { transform: rotate(45deg); }
+    .open .burger i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .open .burger i:nth-child(3) { transform: rotate(-45deg); }
+    html.js .menu { display: flex; flex-direction: column; position: fixed; z-index: 1; inset: 0 0 auto 0; max-height: 100vh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+      padding: calc(56px + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) 22px calc(var(--pad) + env(safe-area-inset-left));
+      background: var(--paper); border-bottom: 2px solid var(--ink); visibility: hidden; clip-path: inset(0 0 100% 0);
+      transition: clip-path .34s cubic-bezier(.4, 0, .2, 1) .14s, visibility 0s linear .5s; }
+    html.js .open .menu { visibility: visible; clip-path: inset(0 0 -4px 0); transition: clip-path .38s cubic-bezier(.22, .68, .28, 1), visibility 0s; }
+    html.js .menu > * { opacity: 0; transform: translateY(-10px); transition: opacity .18s ease calc((6 - var(--i)) * 25ms), transform .22s ease calc((6 - var(--i)) * 25ms); }
+    html.js .open .menu > * { opacity: 1; transform: none; transition: opacity .3s ease calc(.12s + var(--i) * 45ms), transform .4s cubic-bezier(.22, .68, .28, 1) calc(.12s + var(--i) * 45ms); }
+    html.js .menu > a { font: 800 min(30px, 7.6vw)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -.01em;
+      padding: 12px 0 10px; border-bottom: 0; border-top: 1px solid var(--rule); }
+    html.js .menu > a:hover { border-color: var(--rule); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    html.js .menu > .menu-top { display: flex; align-items: center; gap: 10px; font: 600 17px/1.2 Barlow, system-ui, sans-serif; text-transform: none; letter-spacing: 0;
+      padding: 12px 0; border-top: 0; }
+    .menu-top svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    html.js .menu .langs { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 16px; gap: 10px; }
+    html.js .menu .langs a { padding: 8px 12px; border: 0; }
     .mast { top: 52px; }
     .mast h1 { font-size: clamp(52px, 17.2vw, 150px); }
     /* one line down to phone widths: the size follows the width (EN, the longest, takes 20.7 em) */
@@ -209,7 +242,7 @@
     .where { left: var(--pad); text-align: left; font-size: 11.5px; bottom: 58px; }
     .down { bottom: 6px; }
     .down i { height: 22px; }
-    .totop { right: 12px; width: 44px; height: 44px; }
+    .totop { display: none; }
     footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     .chrono { grid-template-columns: 1fr; }
     .side { display: none; }
@@ -224,7 +257,7 @@
     .lower .hook { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: calc(52px + 34.4vw + 80px); }
     .lower .act { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(108px, 16svh, 150px); margin: 0; justify-content: center; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mast, .lower, .top, .where { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mast, .lower, .top, .where, .burger, .burger i, html.js .menu, html.js .menu > * { transition: none !important; } }
 </style>
 <link href="index.html" hreflang="fr" rel="alternate"/><link href="index.en.html" hreflang="en" rel="alternate"/><link href="index.es.html" hreflang="es" rel="alternate"/></head>
 <body>
@@ -232,12 +265,16 @@
 <div class="hero" id="hero">
 <img alt="Grabado: el macizo de la Soufrière visto desde el mar, frente a Basse-Terre. El domo domina las laderas habitadas de Saint-Claude y de Basse-Terre." id="art" src="gravure.svg"/>
 <nav aria-label="Secciones" class="top">
-<a href="#chronologie">Cronología</a>
-<a href="#presse">Prensa</a>
-<a href="#methode">Reconstrucción y fuentes</a>
-<a href="#plus-loin">Para saber más</a>
-<a href="#lexique">Glosario</a>
-<span class="langs" data-notr=""><a aria-current="false" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="true" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+<button aria-controls="topMenu" aria-expanded="false" aria-label="Menú de secciones" class="burger" id="burger" type="button"><i></i><i></i><i></i></button>
+<div class="menu" id="topMenu">
+<a class="menu-top" href="#hero" style="--i:0"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 5l7 7-1.6 1.6L13.1 9.3V20h-2.2V9.3l-4.3 4.3L5 12z"></path></svg><span>Volver arriba · relieve 3D</span></a>
+<a href="#chronologie" style="--i:1">Cronología</a>
+<a href="#presse" style="--i:2">Prensa</a>
+<a href="#methode" style="--i:3">Reconstrucción y fuentes</a>
+<a href="#plus-loin" style="--i:4">Para saber más</a>
+<a href="#lexique" style="--i:5">Glosario</a>
+<span class="langs" data-notr="" style="--i:6"><a aria-current="false" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="true" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+</div>
 </nav>
 <div class="mast">
 <p class="presents"><img alt="" height="190" src="tipunchlabs-encre.png" width="240"/><span>TiPunchLabs presenta</span></p>
@@ -935,6 +972,26 @@ button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
+  // Narrow screens: the section menu opens from the burger; it closes on Escape (focus back on the button),
+  // on a chosen link, on a tap outside, when focus leaves it, and when the screen widens. The page keeps scrolling.
+  const bar = document.querySelector('.top'), burger = document.getElementById('burger');
+  const isOpen = () => bar.classList.contains('open'), menu = document.getElementById('topMenu'), narrow = matchMedia('(max-width: 860px)');
+  // inert at once on close: the links leave the tab order and the accessibility tree while the panel still fades out
+  function setMenu(open) { bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); menu.inert = narrow.matches && !open; }
+  setMenu(false);
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); } });
+  bar.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false); });
+  document.addEventListener('pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) setMenu(false); });   // pointerdown: iOS sends no click from plain text
+  narrow.addEventListener('change', () => setMenu(false));
+  // First entry: back to the top, where the 3D button waits; focus goes to that button without interrupting the scroll
+  menu.querySelector('.menu-top').addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    document.querySelector('.lower .act').focus({ preventScroll: true });
+  });
 
 
   // The chart follows the reading: the month of the passage in view is highlighted, with its sourced monthly total
