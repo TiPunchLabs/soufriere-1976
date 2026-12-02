@@ -958,6 +958,7 @@ button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
   svg.querySelectorAll('.b').forEach(b => b.classList.toggle('on', b.dataset.m === '1976-08'));
   inl.innerHTML = `<h3>${STR.h}</h3><p class="unit">${STR.unit}</p>`;
   inl.appendChild(svg);
+  seen.observe(svg);
   inl.insertAdjacentHTML('beforeend', `<p class="read">${STR.aug}</p>`);
 
   // Glossary: first occurrence of each term per reading paragraph; never in quotations, links, the chart texts or the footer
