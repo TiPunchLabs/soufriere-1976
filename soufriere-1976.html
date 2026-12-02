@@ -3211,9 +3211,12 @@ window.addEventListener('resize', onResize);
 
 init().catch((e) => {
   console.error(e);
-  // refresh both data files in the HTTP cache first (a corrupt immutable copy would come back on reload)
-  showLoadFailure('La scène 3D n’a pas pu démarrer. Réessayez.', () => Promise.allSettled(Object.values(DATA_URL)
-    .map((u) => fetch(u, { cache: 'reload' }).then((r) => r.arrayBuffer()))).then(() => location.reload()));
+  const msg = 'La scène 3D n’a pas pu démarrer. Réessayez.';
+  // The retry first refreshes both data files in the HTTP cache (a corrupt immutable copy would come back on
+  // reload), through the same bounded download; if a refresh fails, the message and the button come back.
+  const retry = () => Promise.all(Object.values(DATA_URL).map((u) => getData(u, 'arrayBuffer', true)))
+    .then(() => location.reload(), (err) => { console.warn(err); showLoadFailure(msg, retry); });
+  showLoadFailure(msg, retry);
 });
 </script>
 </body>
