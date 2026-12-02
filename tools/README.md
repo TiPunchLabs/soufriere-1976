@@ -50,6 +50,19 @@ and the three homepages, renders the homepage « Lexique » section, adds its st
 `i18n/en.json` and `i18n/es.json`, and regenerates the EN/ES homepages; it is idempotent.
 `python3 tools/glossary.py check` verifies the copies. Edit the source files, never the embedded copies.
 
+## Search and AI-crawler metadata
+
+- Head metadata of the French pages is written in `index.html` and `soufriere-1976.html`: title, description, canonical, Open Graph and JSON-LD.
+- `i18n_home.py apply` localizes the head of the EN/ES homepages: canonical, `og:url`, `og:title`, `og:description`, `og:locale`, and absolute hreflang plus `x-default`. URLs use the extensionless form on `https://soufriere76.tipunchlabs.fr`.
+- `robots.txt` and `sitemap.xml` sit at the root. Update the sitemap's `lastmod` when a page changes.
+- Favicons (`favicon.ico`, `favicon-96.png`, `apple-touch-icon.png`) come from `python3 tools/favicon.py [logo.png]`, starting from the TiPunchLabs lime logo master `data/tipunchlabs-lime-512.png`. `404.html` is the page Netlify serves for unknown paths.
+- `python3 tools/seo.py build`, which is idempotent, does four things:
+  - adds the dated aria-labels of the homepage « Voir ce moment en 3D » links;
+  - adds the EN/ES title strings to the dictionaries;
+  - writes the `<noscript>` chronology of `soufriere-1976.html` from its `EVENTS` captions;
+  - regenerates the EN/ES homepages.
+- Rerun `seo.py build` after editing an event caption or the homepage chronology. `python3 tools/seo.py check` verifies that everything is up to date. It needs `node`.
+
 ## Not included
 
 Raw downloads (IGN grids, EMODnet bathymetry, BD TOPO extracts, ~50 MB) are not versioned.
