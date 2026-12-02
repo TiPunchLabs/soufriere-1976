@@ -65,7 +65,7 @@
   /* section menu: inline in the bar on wide screens, behind a burger button on narrow screens (with JS) */
   .menu { display: contents; }
   .burger, .menu-top, .dock-title { display: none; }
-  /* wide screens, with JS: once scrolled out of view, the section bar docks at the top of the window; it steps away while
+  /* wide screens, with JS: once the opening screen has been left, the section bar docks at the top of the window; it steps away while
      reading down and comes back on the way up; its title leads back to the top (it replaces the back-to-top button) */
   @media (min-width: 861px) {
     html.js .top.dock { position: fixed; z-index: 9; align-items: center; padding: 10px var(--pad); background: var(--paper); border-bottom: 2px solid var(--ink); white-space: nowrap; }
@@ -1046,22 +1046,22 @@ button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
     document.querySelector('.lower .act').focus({ preventScroll: true });
   }));
 
-  // Wide screens: once the opening-screen navigation has scrolled out of view the bar docks, hidden; it slides in on the
-  // way up and away on the way down.
+  // Wide screens: once the opening screen has been left the bar docks, hidden; it slides in on the way up and away on
+  // the way down.
   // It undocks back at the very top, where the opening-screen navigation takes over.
   let lastY = scrollY;
-  function dock() {
-    const y = scrollY, dy = y - lastY;
+  function dock(e) {
+    const y = scrollY, dy = y - lastY, widened = e && e.type === 'change';   // back from the phone layout: shown at once
     if (narrow.matches || y <= 0) { bar.classList.remove('dock', 'away'); lastY = y; return; }
-    if (Math.abs(dy) < 6) return;
+    if (!widened && Math.abs(dy) < 6) return;
     lastY = y;
     if (!bar.classList.contains('dock')) {
-      if (y <= bar.offsetHeight) return;   // the opening-screen navigation is still in view
+      if (y < hero.offsetHeight) return;   // still on the opening screen
       bar.classList.add('dock', 'away', 'snap');   // docks out of sight, without sliding
       void bar.offsetHeight;
       bar.classList.remove('snap');
     }
-    bar.classList.toggle('away', dy > 0);
+    bar.classList.toggle('away', !widened && dy > 0);
   }
   addEventListener('scroll', dock, { passive: true });
   narrow.addEventListener('change', dock);
