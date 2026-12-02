@@ -1,0 +1,19 @@
+# La Soufrière 1976: every page may be crawled.
+# Search and AI-answer crawlers are named explicitly (vendor docs: OpenAI, Anthropic, Perplexity, Google, Bing, Apple).
+# AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot...) fall under "*":
+# allowed, pending the owner's decision (mission seo-geo, D2).
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://soufriere76.tipunchlabs.fr/sitemap.xml
