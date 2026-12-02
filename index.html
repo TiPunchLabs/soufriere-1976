@@ -52,12 +52,15 @@
   .lower { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(28px, 5svh, 52px); }
   .mast h1 span { display: block; width: max-content; }
   .mast .yr { background: var(--sulfur); padding: .04em .1em 0 .06em; margin-left: -.06em; }
-  .hook { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.25; font-weight: 500; max-width: 19em; }
+  .hook { font-size: clamp(20px, 2.1vw, 30px); line-height: 1.25; font-weight: 500; }
   .hook span { background: var(--paper); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .08em .3em .08em 0; }
   .act { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(16px, 2.6svh, 28px); background: var(--ink); color: var(--paper); text-decoration: none;
     font: 600 18px/1 Barlow, system-ui, sans-serif; padding: 17px 24px; border: 2px solid var(--ink); }
   .act:hover { background: var(--paper); color: var(--ink); }
   .act svg { width: 18px; height: 18px; fill: currentColor; }
+  /* what the button opens, said quietly under its label */
+  .act-l { display: flex; flex-direction: column; gap: 6px; }
+  .act small { font: 500 13.5px/1 Barlow, system-ui, sans-serif; letter-spacing: .01em; opacity: .8; }
   .where { position: absolute; z-index: 2; right: var(--pad); bottom: 14px; max-width: 34em; text-align: right; font: 500 12.5px/1.4 Barlow, system-ui, sans-serif; }
   .where span { background: var(--paper); padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
@@ -188,6 +191,9 @@
     html.js.ready .hero.leaving .down { opacity: 0; transition: opacity .32s ease; }
     html.js .mast .yr { background: linear-gradient(var(--sulfur), var(--sulfur)) no-repeat 0 0 / 0% 100%; }
     html.js.ready .mast .yr { background-size: 100% 100%; }
+    /* once the opening screen has settled, one sulfur ring around the 3D button (as the 3D page's « Lancer la chronologie ») */
+    html.js.ready .lower .act { animation: act-cue 1.4s cubic-bezier(.22, .68, .28, 1) 1.5s 1; }
+    @keyframes act-cue { 0% { box-shadow: 0 0 0 0 rgba(239, 197, 48, .9); } 100% { box-shadow: 0 0 0 16px rgba(239, 197, 48, 0); } }
     .mast h1 span:nth-child(1) { --d: .08s; } .mast h1 span:nth-child(2) { --d: .18s; } .lower > :nth-child(1) { --d: .3s; } .lower > :nth-child(2) { --d: .4s; } .where { --d: .6s; }
   }
   @media (prefers-reduced-motion: reduce) { .down i { animation: none; } }
@@ -198,7 +204,8 @@
     .top > a { display: none; }
     .mast { top: 52px; }
     .mast h1 { font-size: clamp(52px, 17.2vw, 150px); }
-    .hook { font-size: 20px; max-width: 16em; }
+    /* one line down to phone widths: the size follows the width (EN, the longest, takes 20.7 em) */
+    .hook { font-size: min(20px, calc((100vw - 2 * var(--pad)) / 21.5)); }
     .where { left: var(--pad); text-align: left; font-size: 11.5px; bottom: 58px; }
     .down { bottom: 6px; }
     .down i { height: 22px; }
@@ -238,7 +245,7 @@
 </div>
 <div class="lower">
 <p class="hook"><span>Un volcan sans lave vide la moitié d’une île.</span></p>
-<a class="act" href="soufriere-1976.html?view=home&amp;lang=fr"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>Explorer le relief en 3D</a>
+<a class="act" href="soufriere-1976.html?view=home&amp;lang=fr"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg><span class="act-l"><span>Explorer le relief en 3D</span><small>Chronologie animée, 1975–1977</small></span></a>
 </div>
 <a aria-label="Défiler pour lire la suite" class="down" href="#chronologie"><span>Défiler</span><i></i></a>
 <p class="where"><span>Vue depuis la mer, à 3,6 km du front de mer de Basse-Terre, Guadeloupe. Gravure calculée à partir du relief IGN, hauteurs réelles.</span></p>
@@ -372,7 +379,7 @@
 <li>Vieux-Fort : évacuée selon le Smithsonian, autorisée à rester selon la mairie de Trois-Rivières.</li>
 </ul>
 </div>
-<a class="act end" href="soufriere-1976.html?view=home&amp;lang=fr"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>Explorer le relief en 3D</a>
+<a class="act end" href="soufriere-1976.html?view=home&amp;lang=fr"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg><span class="act-l"><span>Explorer le relief en 3D</span><small>Chronologie animée, 1975–1977</small></span></a>
 </div>
 </section>
 <section id="plus-loin">
@@ -858,7 +865,7 @@
   const CSS = `
 button.lx { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit;
   text-transform: inherit; text-align: inherit; cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em; -webkit-user-select: text; user-select: text; }
+  text-underline-offset: 0.18em; -webkit-user-select: text; user-select: text; pointer-events: auto; }
 button.lx:hover, button.lx[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: #c99a06; }
 button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
 .lx-pop { position: fixed; z-index: 1000; box-sizing: border-box; padding: 12px 36px 12px 14px; background: #f3ecdc; color: #14110f;
