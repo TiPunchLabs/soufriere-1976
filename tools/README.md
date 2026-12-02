@@ -30,6 +30,15 @@ patched page fails or duplicates code.
 | `i18n/` | EN / ES dictionaries (`en.json`, `es.json`, `tr.json`) and their builders |
 | `cdp_test.py` | Headless Chrome screenshots and page-error report over CDP |
 
+## Glossary (« Lexique »)
+
+`glossary.json` is the single source of the glossary (FR reference, EN/ES, match forms, sources).
+`lexique.js` marks the first occurrence of each term per reading cell at runtime and opens its
+definition. `python3 tools/glossary.py build` embeds both, byte-identical, in `soufriere-1976.html`
+and the three homepages, renders the homepage « Lexique » section, adds its strings to
+`i18n/en.json` and `i18n/es.json`, and regenerates the EN/ES homepages; it is idempotent.
+`python3 tools/glossary.py check` verifies the copies. Edit the source files, never the embedded copies.
+
 ## Not included
 
 Raw downloads (IGN grids, EMODnet bathymetry, BD TOPO extracts, ~50 MB) are not versioned.

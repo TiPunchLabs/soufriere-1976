@@ -46,15 +46,17 @@ else:
     soup.html["lang"] = lang
     for a in soup.select(".langs a"):
         a["aria-current"] = "true" if a["data-lang"] == lang else "false"
-    for a in soup.select('a[href^="soufriere-1976.html"]'):
-        a["href"] += ("&" if "?" in a["href"] else "?") + "lang=" + lang
+    for a in soup.select('a[href^="soufriere-1976.html"]'):   # idempotent: an existing lang= is replaced
+        h = re.sub(r"([?&])lang=[^&]*&?", r"\1", a["href"]).rstrip("?&")
+        a["href"] = h + ("&" if "?" in h else "?") + "lang=" + lang
     sep = {"fr": None, "en": ",", "es": "."}[lang]
     if sep:   # thousands separator of the chart values
         for g in soup.select("[data-v]"):
             g["data-v"] = re.sub(r"[\s  ]", sep, g["data-v"])
     head = soup.head
     for l, f in (("fr", "index.html"), ("en", "index.en.html"), ("es", "index.es.html")):
-        head.append(soup.new_tag("link", rel="alternate", hreflang=l, href=f))
+        if not head.find("link", attrs={"rel": "alternate", "hreflang": l}):   # idempotent
+            head.append(soup.new_tag("link", rel="alternate", hreflang=l, href=f))
     open(sys.argv[5], "w", encoding="utf-8").write(str(soup))
     missing = [k for k in dict.fromkeys(keys) if k not in D] if lang != "fr" else []
     print(lang, "written; untranslated keys:", len(missing))
