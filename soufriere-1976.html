@@ -3008,13 +3008,16 @@ function drawChart(date) {
   cctx.font = '500 10px Barlow, sans-serif';
   cctx.fillStyle = 'rgba(20,17,15,.12)';
   cctx.fillRect(0, H - padB, W, 1);
+  // The first bar's year label is dropped when it would run into the first January label (phone panel)
+  const jan = SEISMIC.findIndex(([k], i) => i > 0 && k.endsWith('-01'));
+  const firstLbl = jan < 0 || jan * bw - 1 >= cctx.measureText(SEISMIC[0][0].slice(0, 4)).width + 3;
   SEISMIC.forEach(([k, v], i) => {
     const h = (v / max) * (H - padB - padT);
     const past = k <= cur;
     cctx.fillStyle = k === cur ? '#efc530' : past ? 'rgba(20,17,15,.6)' : 'rgba(20,17,15,.16)';
     cctx.fillRect(i * bw + 1.5, H - padB - h, bw - 3, Math.max(1, h));
     const m = +k.slice(5) - 1;
-    if (m === 0 || i === 0) {
+    if (m === 0 || (i === 0 && firstLbl)) {
       cctx.fillStyle = 'rgba(20,17,15,.7)';
       cctx.fillText(k.slice(0, 4), i * bw + 1, H - 2);
     }
