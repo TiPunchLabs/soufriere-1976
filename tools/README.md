@@ -27,6 +27,7 @@ patched page fails or duplicates code.
 |--------|------|
 | `build_ink.py` | Homepage `index.html` (inputs in `data/`) |
 | `i18n_home.py` | `index.en.html`, `index.es.html` from `index.html` and `i18n/` |
+| `about_i18n.py` | EN / ES strings of the homepage « À propos » section, keyed on its French copy in `index.html`; rewrites them into `i18n/` and regenerates the EN/ES homepages (idempotent, rerun after a rebase) |
 | `i18n/` | EN / ES dictionaries (`en.json`, `es.json`, `tr.json`) and their builders |
 | `cdp_test.py` | Headless Chrome screenshots and page-error report over CDP |
 

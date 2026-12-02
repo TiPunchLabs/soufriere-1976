@@ -121,6 +121,8 @@
   .three li, .diverge li { margin-top: 6px; }
   .diverge { margin-top: clamp(32px, 5vw, 56px); max-width: 38em; }
   .diverge h3 { font-size: 26px; font-weight: 600; }
+  .about p { margin-top: 12px; font-size: 18.5px; }
+  .about .quiet { display: table; margin-top: 12px; }
   .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); margin-top: clamp(28px, 4vw, 52px); }
   .more h3 { font: 800 30px/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
   .more ul { list-style: none; padding: 0; }
@@ -225,7 +227,7 @@
       background: var(--paper); border-bottom: 2px solid var(--ink); visibility: hidden; clip-path: inset(0 0 100% 0);
       transition: clip-path .34s cubic-bezier(.4, 0, .2, 1) .14s, visibility 0s linear .5s; }
     html.js .open .menu { visibility: visible; clip-path: inset(0 0 -4px 0); transition: clip-path .38s cubic-bezier(.22, .68, .28, 1), visibility 0s; }
-    html.js .menu > * { opacity: 0; transform: translateY(-10px); transition: opacity .18s ease calc((6 - var(--i)) * 25ms), transform .22s ease calc((6 - var(--i)) * 25ms); }
+    html.js .menu > * { opacity: 0; transform: translateY(-10px); transition: opacity .18s ease calc((7 - var(--i)) * 25ms), transform .22s ease calc((7 - var(--i)) * 25ms); }
     html.js .open .menu > * { opacity: 1; transform: none; transition: opacity .3s ease calc(.12s + var(--i) * 45ms), transform .4s cubic-bezier(.22, .68, .28, 1) calc(.12s + var(--i) * 45ms); }
     html.js .menu > a { font: 800 min(30px, 7.6vw)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -.01em;
       padding: 12px 0 10px; border-bottom: 0; border-top: 1px solid var(--rule); }
@@ -273,7 +275,8 @@
 <a href="#methode" style="--i:3">Reconstitution et sources</a>
 <a href="#plus-loin" style="--i:4">Aller plus loin</a>
 <a href="#lexique" style="--i:5">Lexique</a>
-<span class="langs" data-notr="" style="--i:6"><a aria-current="true" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="false" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+<a href="#a-propos" style="--i:6">À propos</a>
+<span class="langs" data-notr="" style="--i:7"><a aria-current="true" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="false" data-lang="es" href="index.es.html" lang="es">ES</a></span>
 </div>
 </nav>
 <div class="mast">
@@ -681,6 +684,29 @@
 <p class="lx-src"><span>Sources :</span> <cite data-notr="">INSEE, définitions « Département d’outre-mer » et « Territoire d’outre-mer »</cite></p></dd>
 </div>
 </dl>
+</div>
+</div>
+</div>
+</section>
+<section id="a-propos">
+<div class="wrap">
+<h2 class="sec-h disp"><span>À propos</span></h2>
+<p class="intro">Pourquoi ce site existe, comment il est construit et comment y contribuer.</p>
+<div class="three about">
+<div><h3>Pourquoi</h3>
+<p>Pour les cinquante ans de la crise (1976–2026), j’ai voulu créer ce site en mettant le développement assisté par l’IA au service d’un projet qui rassemble des informations sur la Guadeloupe. C’est peut-être le premier d’une série de <a href="https://xgueret.tipunchlabs.fr/projects/" rel="noopener" target="_blank">projets TiPunchLabs</a>.</p>
+<p>Chaque date, chiffre et lieu affiché vient d’une source citée. Quand les sources divergent, les deux valeurs sont données.</p>
+</div>
+<div><h3>Comment</h3>
+<p>Cette page documentaire, et une reconstitution 3D du massif sur le relief IGN, calculée dans le navigateur avec Three.js. En français, en anglais et en espagnol.</p>
+<p>Un site statique, sans compte, sans cookie ni mesure d’audience. Seule la langue choisie pour la vue 3D est gardée dans votre navigateur.</p>
+<a class="quiet" href="#methode">Reconstitution et sources</a>
+</div>
+<div><h3>Participer</h3>
+<p>Tout le site est public sur GitHub, avec les scripts qui ont préparé les données. Une date fausse, une source manquante ou plus précise : ouvrez une issue avec la référence. Les pull requests sont bienvenues.</p>
+<p>Code sous <a href="https://github.com/TiPunchLabs/soufriere-1976/blob/main/LICENSE" rel="noopener" target="_blank">licence MIT</a> ; les données tierces et le logo gardent leurs propres conditions.</p>
+<a class="quiet" href="https://github.com/TiPunchLabs/soufriere-1976" rel="noopener" target="_blank">Le dépôt sur GitHub</a>
+<a class="quiet" href="https://xgueret.tipunchlabs.fr/" rel="noopener" target="_blank">Contact : TiPunchLabs</a>
 </div>
 </div>
 </div>
