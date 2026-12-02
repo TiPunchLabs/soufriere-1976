@@ -51,6 +51,9 @@
   .kicker .home::before { content: ""; width: 6px; height: 8px; background: currentColor; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
   .kicker .home:hover { background: #14110f; color: #f3ecdc; }
   .kicker .home:focus-visible { outline: 3px solid #efc530; outline-offset: 1px; }
+  /* the header lets the map take the pointer; its visible subtitle mark takes it back (not while the header is faded out) */
+  .title .subtitle button.lx { pointer-events: auto; }
+  body.entering .title .subtitle button.lx { pointer-events: none; }
   /* Anton has a single weight: no synthetic bold on display text */
   #date, .dlg h2 { font-weight: 800 !important; letter-spacing: 0; }
   /* Same masthead as the homepage: ivory plate, basalt ink, the years on a band of sulfur yellow */
@@ -755,7 +758,7 @@
   const CSS = `
 button.lx { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit;
   text-transform: inherit; text-align: inherit; cursor: help; text-decoration: underline dotted; text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.18em; -webkit-user-select: text; user-select: text; pointer-events: auto; }
+  text-underline-offset: 0.18em; -webkit-user-select: text; user-select: text; }
 button.lx:hover, button.lx[aria-expanded="true"] { text-decoration-style: solid; text-decoration-color: #c99a06; }
 button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
 .lx-pop { position: fixed; z-index: 1000; box-sizing: border-box; padding: 12px 36px 12px 14px; background: #f3ecdc; color: #14110f;
