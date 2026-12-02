@@ -44,6 +44,9 @@
   .langs { display: inline-flex; gap: 6px; font-weight: 600; }
   .langs a { padding: 4px 4px; }
   .langs a[aria-current="true"] { background: var(--sulfur); }
+  /* section menu: inline in the bar on wide screens, behind a burger button on narrow screens (with JS) */
+  .menu { display: contents; }
+  .burger { display: none; }
   .mast { position: absolute; z-index: 2; left: var(--pad); top: clamp(40px, 5.5svh, 64px); right: var(--pad); }
   .presents { margin: 0; display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 clamp(19px, 2.1vw, 30px)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0; }
   .presents img { width: clamp(40px, 4.4vw, 64px); height: auto; display: block; }
@@ -199,9 +202,31 @@
   @media (prefers-reduced-motion: reduce) { .down i { animation: none; } }
   @media (max-width: 860px) {
     body { font-size: 18.5px; }
-    /* narrow screens: the page is read by scrolling, so the bar keeps the language switch only */
-    .top { justify-content: flex-end; padding-top: 12px; font-size: 14px; }
-    .top > a { display: none; }
+    /* narrow screens: the section links fold behind a burger button; without JS they wrap in the bar, above the masthead */
+    .top { justify-content: flex-end; flex-wrap: wrap; row-gap: 2px; padding-top: 12px; font-size: 14px; }
+    html:not(.js) .top { background: var(--paper); padding-bottom: 6px; }
+    html:not(.js) .mast { top: 90px; }
+    /* with JS: the bar holds only the burger; the menu unrolls from the top, its items follow one another */
+    html.js .top { padding: 4px calc(var(--pad) - 11px) 0 var(--pad); }
+    html.js .burger { display: block; position: relative; z-index: 2; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+    .burger i { position: absolute; left: 11px; top: 21px; width: 22px; height: 2px; background: currentColor;
+      transition: transform .32s cubic-bezier(.22, .68, .28, 1), opacity .2s ease; }
+    .burger i:nth-child(1) { transform: translateY(-7px); }
+    .burger i:nth-child(3) { transform: translateY(7px); }
+    .open .burger i:nth-child(1) { transform: rotate(45deg); }
+    .open .burger i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .open .burger i:nth-child(3) { transform: rotate(-45deg); }
+    html.js .menu { display: flex; flex-direction: column; position: absolute; z-index: 1; inset: 0 0 auto 0; padding: 56px var(--pad) 22px;
+      background: var(--paper); border-bottom: 2px solid var(--ink); visibility: hidden; clip-path: inset(0 0 100% 0);
+      transition: clip-path .34s cubic-bezier(.4, 0, .2, 1) .14s, visibility 0s linear .5s; }
+    html.js .open .menu { visibility: visible; clip-path: inset(0 0 -4px 0); transition: clip-path .38s cubic-bezier(.22, .68, .28, 1), visibility 0s; }
+    html.js .menu > * { opacity: 0; transform: translateY(-10px); transition: opacity .18s ease calc((5 - var(--i)) * 25ms), transform .22s ease calc((5 - var(--i)) * 25ms); }
+    html.js .open .menu > * { opacity: 1; transform: none; transition: opacity .3s ease calc(.12s + var(--i) * 45ms), transform .4s cubic-bezier(.22, .68, .28, 1) calc(.12s + var(--i) * 45ms); }
+    html.js .menu > a { font: 800 min(30px, 7.6vw)/1 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -.01em;
+      padding: 12px 0 10px; border-bottom: 0; border-top: 1px solid var(--rule); }
+    html.js .menu > a:hover { border-color: var(--rule); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    html.js .menu .langs { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 16px; gap: 10px; }
+    html.js .menu .langs a { padding: 8px 12px; border: 0; }
     .mast { top: 52px; }
     .mast h1 { font-size: clamp(52px, 17.2vw, 150px); }
     /* one line down to phone widths: the size follows the width (EN, the longest, takes 20.7 em) */
@@ -224,7 +249,7 @@
     .lower .hook { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: calc(52px + 34.4vw + 80px); }
     .lower .act { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(108px, 16svh, 150px); margin: 0; justify-content: center; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mast, .lower, .top, .where { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mast, .lower, .top, .where, .burger i, html.js .menu, html.js .menu > * { transition: none !important; } }
 </style>
 <link href="index.html" hreflang="fr" rel="alternate"/><link href="index.en.html" hreflang="en" rel="alternate"/><link href="index.es.html" hreflang="es" rel="alternate"/></head>
 <body>
@@ -232,12 +257,15 @@
 <div class="hero" id="hero">
 <img alt="Gravure : le massif de la Soufrière vu depuis la mer, au large de Basse-Terre. Le dôme domine les pentes habitées de Saint-Claude et de Basse-Terre." id="art" src="gravure.svg"/>
 <nav aria-label="Sections" class="top">
-<a href="#chronologie">Chronologie</a>
-<a href="#presse">Presse</a>
-<a href="#methode">Reconstitution et sources</a>
-<a href="#plus-loin">Aller plus loin</a>
-<a href="#lexique">Lexique</a>
-<span class="langs" data-notr=""><a aria-current="true" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="false" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+<button aria-controls="topMenu" aria-expanded="false" aria-label="Menu des sections" class="burger" id="burger" type="button"><i></i><i></i><i></i></button>
+<div class="menu" id="topMenu">
+<a href="#chronologie" style="--i:0">Chronologie</a>
+<a href="#presse" style="--i:1">Presse</a>
+<a href="#methode" style="--i:2">Reconstitution et sources</a>
+<a href="#plus-loin" style="--i:3">Aller plus loin</a>
+<a href="#lexique" style="--i:4">Lexique</a>
+<span class="langs" data-notr="" style="--i:5"><a aria-current="true" data-lang="fr" href="index.html" lang="fr">FR</a><a aria-current="false" data-lang="en" href="index.en.html" lang="en">EN</a><a aria-current="false" data-lang="es" href="index.es.html" lang="es">ES</a></span>
+</div>
 </nav>
 <div class="mast">
 <p class="presents"><img alt="" height="190" src="tipunchlabs-encre.png" width="240"/><span>TiPunchLabs présente</span></p>
@@ -935,6 +963,18 @@ button.lx:focus-visible { outline: 2px solid #c99a06; outline-offset: 1px; }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
+  // Narrow screens: the section menu opens from the burger; it closes on Escape (focus back on the button),
+  // on a chosen link, on a tap outside, when focus leaves it, and when the screen widens. The page keeps scrolling.
+  const bar = document.querySelector('.top'), burger = document.getElementById('burger');
+  const isOpen = () => bar.classList.contains('open');
+  function setMenu(open) { bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); }
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  document.getElementById('topMenu').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); } });
+  bar.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false); });
+  document.addEventListener('pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) setMenu(false); });   // pointerdown: iOS sends no click from plain text
+  matchMedia('(max-width: 860px)').addEventListener('change', (e) => { if (!e.matches) setMenu(false); });
 
 
   // The chart follows the reading: the month of the passage in view is highlighted, with its sourced monthly total
