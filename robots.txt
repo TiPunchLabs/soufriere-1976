@@ -1,7 +1,6 @@
 # La Soufrière 1976: every page may be crawled.
 # Search and AI-answer crawlers are named explicitly (vendor docs: OpenAI, Anthropic, Perplexity, Google, Bing, Apple).
-# AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot...) fall under "*":
-# allowed, pending the owner's decision (mission seo-geo, D2).
+# AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot...) fall under "*" and are allowed.
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: OAI-SearchBot
