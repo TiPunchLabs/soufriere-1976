@@ -1,5 +1,7 @@
 # La Soufrière 1976
 
+🇬🇧 **English** | 🇫🇷 [Français](README.fr.md) | 🇪🇸 [Español](README.es.md)
+
 Documentary website and 3D reconstruction of the 1976–77 phreatic crisis of
 La Soufrière, Guadeloupe: the eruption without lava that led to the evacuation of
 72,000 people from southern Basse-Terre for three and a half months.
@@ -54,6 +56,22 @@ OpenStreetMap, OVSG-IPGP chronology, Smithsonian SEAN bulletins, J. de Vanssay
 pre-commit install
 pre-commit run --all-files
 ```
+
+## Contributions
+
+To report an error or suggest an improvement, open an issue:
+<https://github.com/TiPunchLabs/soufriere-1976/issues/new> (a GitHub account is needed).
+
+Please include:
+
+- the URL of the page and the language you were reading it in;
+- for a display bug: your device and browser, and a screenshot if useful;
+- for a factual correction: the date, figure or place concerned, and a source that can be
+  cited (every fact shown on the site is sourced).
+
+Issues may be written in French, English or Spanish.
+
+<!-- À CONFIRMER (Xavier) : faut-il proposer un autre moyen de contact aux personnes sans compte GitHub ? -->
 
 ## License
 

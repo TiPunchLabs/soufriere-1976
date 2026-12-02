@@ -1,5 +1,7 @@
 # Development
 
+🇬🇧 **English** | 🇫🇷 [Français](development.fr.md) | 🇪🇸 [Español](development.es.md)
+
 ## Prerequisites
 
 - Python 3 (only to serve the folder locally)
