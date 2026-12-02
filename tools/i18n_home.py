@@ -35,9 +35,28 @@ def walk(el):
         walk(c)
 
 
+# Canonical, hreflang and Open Graph URLs: extensionless form on the custom domain (mission seo-geo, D1).
+BASE = "https://soufriere76.tipunchlabs.fr"
+PAGE = {"fr": BASE + "/", "en": BASE + "/index.en", "es": BASE + "/index.es"}
+LOCALE = {"fr": "fr_FR", "en": "en_GB", "es": "es_ES"}
+
+
+def localize_head(head, lang):
+    """Point canonical and og:url at this language's page; carry the translated title, description and locale into Open Graph."""
+    head.find("link", attrs={"rel": "canonical"})["href"] = PAGE[lang]
+    og = lambda p: head.find("meta", attrs={"property": p})
+    og("og:url")["content"] = PAGE[lang]
+    og("og:title")["content"] = soup.title.string
+    og("og:description")["content"] = md["content"]
+    og("og:locale")["content"] = LOCALE[lang]
+    for m, other in zip(head.find_all("meta", attrs={"property": "og:locale:alternate"}), [k for k in PAGE if k != lang]):
+        m["content"] = LOCALE[other]
+
+
 walk(soup.body)
 soup.title.string = t(soup.title.string)
 md = soup.find("meta", attrs={"name": "description"}); md["content"] = t(md["content"])
+ia = soup.find("meta", attrs={"property": "og:image:alt"}); ia["content"] = t(ia["content"])
 st = soup.find(id="str"); S = json.loads(st.string); st.string = json.dumps({k: t(v) for k, v in S.items()}, ensure_ascii=False)
 if mode == "collect":
     json.dump(list(dict.fromkeys(keys)), open(sys.argv[3], "w"), ensure_ascii=False, indent=0)
@@ -54,9 +73,10 @@ else:
         for g in soup.select("[data-v]"):
             g["data-v"] = re.sub(r"[\s  ]", sep, g["data-v"])
     head = soup.head
-    for l, f in (("fr", "index.html"), ("en", "index.en.html"), ("es", "index.es.html")):
-        if not head.find("link", attrs={"rel": "alternate", "hreflang": l}):   # idempotent
-            head.append(soup.new_tag("link", rel="alternate", hreflang=l, href=f))
+    for code, f in (*PAGE.items(), ("x-default", PAGE["fr"])):
+        if not head.find("link", attrs={"rel": "alternate", "hreflang": code}):   # idempotent
+            head.append(soup.new_tag("link", rel="alternate", hreflang=code, href=f))
+    localize_head(head, lang)
     open(sys.argv[5], "w", encoding="utf-8").write(str(soup))
     missing = [k for k in dict.fromkeys(keys) if k not in D] if lang != "fr" else []
     print(lang, "written; untranslated keys:", len(missing))
