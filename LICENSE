@@ -29,6 +29,8 @@ above and remains under its own terms:
 - EMODnet Bathymetry: EMODnet terms of use (attribution required)
 - OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0
 - INSEE census figures: Licence Ouverte / Etalab 2.0
+- Fonts in fonts/ (Barlow, Barlow Condensed, Spectral): SIL Open Font License 1.1,
+  see fonts/OFL-Barlow.txt and fonts/OFL-Spectral.txt
 - TiPunchLabs logo (tipunchlabs-encre.png): all rights reserved by TiPunchLabs
 
 Press headlines are quoted for documentation purposes; the archives themselves

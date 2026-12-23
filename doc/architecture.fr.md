@@ -39,13 +39,22 @@ dans la page.
 ## Niveaux de rendu (page 3D)
 
 Les écrans tactiles de la taille d'un téléphone ou d'une petite tablette (`pointer: coarse`, petit côté
-de l'écran ≤ 900 px) reçoivent le niveau léger : matériau de terrain Lambert avec le bruit de couleur
-intégré aux sommets, couverture de cendres intégrée dans une texture 256² quand elle change, texel
-d'évacuation de 50 m le plus proche, pas d'ombres portées, ratio de pixels 1, pas d'anticrénelage, une
-révélation plus courte, et des images dessinées seulement quand la vue change. Les autres écrans
-reçoivent le niveau complet (aspect inchangé ; la carte d'ombres n'est redessinée que quand le soleil
-bouge). `?tier=lite|full` en impose un. Les deux niveaux construisent le terrain dans des workers et
-gardent l'horloge de lecture en temps réel.
+≤ 900 px) reçoivent le niveau léger : terrain Lambert ombré depuis les sommets, pas de maisons, moins de
+volutes par panache et par nuage, pas d'ombres portées, ratio de pixels 1, pas d'anticrénelage, une
+révélation plus courte, et des images dessinées seulement quand la vue change. Les autres écrans reçoivent
+le niveau complet. `?tier=lite|full` en force un.
+
+| Technique | Niveau | Où |
+|-----------|--------|----|
+| Cartes de relief (normale, ciel visible, creux) à la pleine résolution des grilles IGN, sur un maillage plus large | complet | `reliefMap`, `TERRAIN_COLOR` |
+| Dépôt de cendres et état d'évacuation précalculés en textures, redessinés seulement s'ils changent | les deux | `addBake`, `updateBakes` |
+| Ciel, mer et terrain partagent une même couleur de brume, calculée par pixel et avant le tone mapping | les deux | `AIR_GLSL` |
+| Panaches, vapeur et nuages faits de volutes éclairées, tirées d'un atlas dessiné au démarrage | les deux | `buildPuffAtlas`, `PUFF_FRAG` |
+| Maisons schématiques instanciées, depuis la grille de bâti de 50 m | complet | `buildHouses` |
+| Ratio de pixels abaissé par paliers (0,75 au minimum) quand une image prend plus de 1/28 s | complet | `keepPace` |
+
+La carte d'ombres n'est redessinée que lorsque le soleil bouge. Les deux niveaux construisent le terrain
+dans des workers et gardent l'horloge de lecture en temps réel.
 
 ## Point de vue partagé
 

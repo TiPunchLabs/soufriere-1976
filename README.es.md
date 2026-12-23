@@ -23,7 +23,7 @@ discrepan, se muestran ambos valores. Disponible en francés, inglés y español
 ## Requisitos previos
 
 Un navegador moderno con WebGL. Sin paso de compilación ni dependencias que instalar:
-Three.js 0.170.0 y las fuentes tipográficas se cargan desde CDN.
+Three.js 0.170.0 se carga desde un CDN; las tipografías se sirven desde `fonts/`.
 
 ## Uso
 

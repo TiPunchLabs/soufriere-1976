@@ -39,13 +39,22 @@ incluido en la página.
 ## Niveles de renderizado (página 3D)
 
 Las pantallas táctiles del tamaño de un teléfono o de una tableta pequeña (`pointer: coarse`, lado
-corto de la pantalla ≤ 900 px) reciben el nivel ligero: material de terreno Lambert con el ruido de
-color integrado en los vértices, capa de ceniza integrada en una textura de 256² cuando cambia, texel
-de evacuación de 50 m más cercano, sin sombras proyectadas, relación de píxeles 1, sin antialiasing,
-una revelación más corta, y fotogramas dibujados solo cuando cambia la vista. Las demás pantallas
-reciben el nivel completo (aspecto sin cambios; el mapa de sombras solo se vuelve a dibujar cuando se
-mueve el sol). `?tier=lite|full` fuerza uno de ellos. Ambos niveles construyen el terreno en workers y
-mantienen el reloj de reproducción en tiempo real.
+corto ≤ 900 px) reciben el nivel ligero: terreno Lambert sombreado desde los vértices, sin casas, menos
+volutas por penacho y por nube, sin sombras proyectadas, relación de píxeles 1, sin antialiasing, una
+revelación más corta, y fotogramas dibujados solo cuando cambia la vista. Las demás pantallas reciben el
+nivel completo. `?tier=lite|full` fuerza uno de ellos.
+
+| Técnica | Nivel | Dónde |
+|---------|-------|-------|
+| Mapas de relieve (normal, cielo visible, huecos) a la resolución completa de las cuadrículas IGN, sobre una malla más amplia | completo | `reliefMap`, `TERRAIN_COLOR` |
+| Capa de ceniza y estado de evacuación precalculados en texturas, redibujados solo cuando cambian | ambos | `addBake`, `updateBakes` |
+| Cielo, mar y terreno comparten un mismo color de bruma, calculado por píxel y antes del tone mapping | ambos | `AIR_GLSL` |
+| Penachos, vapor y nubes hechos de volutas iluminadas, de un atlas dibujado al inicio | ambos | `buildPuffAtlas`, `PUFF_FRAG` |
+| Casas esquemáticas instanciadas, desde la cuadrícula construida de 50 m | completo | `buildHouses` |
+| Relación de píxeles reducida por pasos (0,75 como mínimo) cuando un fotograma tarda más de 1/28 s | completo | `keepPace` |
+
+El mapa de sombras solo se vuelve a dibujar cuando se mueve el sol. Ambos niveles construyen el terreno en
+workers y mantienen el reloj de reproducción en tiempo real.
 
 ## Punto de vista compartido
 

@@ -37,11 +37,21 @@ byte ranges of `data/geo.<hash>.bin` (`tools/split_data.py`). `i18n` stays embed
 ## Rendering tiers (3D page)
 
 Touch screens of phone or small-tablet size (`pointer: coarse`, shorter screen side ≤ 900 px) get the
-light tier: Lambert terrain material with the colour noise baked in the vertices, ash cover baked into a
-256² texture when it changes, nearest 50 m evacuation texel, no cast shadows, pixel ratio 1, no
-antialiasing, a shorter reveal, and frames drawn only when the view changes. Other screens get the full
-tier (unchanged look; the shadow map is redrawn only when the sun moves). `?tier=lite|full` forces one.
-Both tiers build the terrain in workers and keep the playback clock on real time.
+light tier: Lambert terrain shaded from the vertices, no houses, fewer puffs per plume and cloud, no cast
+shadows, pixel ratio 1, no antialiasing, a shorter reveal, and frames drawn only when the view changes.
+Other screens get the full tier. `?tier=lite|full` forces one.
+
+| Technique | Tier | Where |
+|-----------|------|-------|
+| Relief maps (normal, visible sky, hollows) at the full resolution of the IGN grids, over a coarser mesh | full | `reliefMap`, `TERRAIN_COLOR` |
+| Ash cover and evacuation state baked into textures, redrawn only when they change | both | `addBake`, `updateBakes` |
+| Sky, sea and terrain share one haze colour, computed per pixel and before tone mapping | both | `AIR_GLSL` |
+| Plumes, steam and clouds made of lit puffs from one atlas drawn at start-up | both | `buildPuffAtlas`, `PUFF_FRAG` |
+| Instanced schematic houses, from the 50 m built-up grid | full | `buildHouses` |
+| Pixel ratio lowered step by step (0.75 at least) when frames take more than 1/28 s | full | `keepPace` |
+
+The shadow map is redrawn only when the sun moves. Both tiers build the terrain in workers and keep the
+playback clock on real time.
 
 ## Shared viewpoint
 

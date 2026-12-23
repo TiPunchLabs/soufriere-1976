@@ -23,7 +23,7 @@ disagree, both values are displayed. Available in French, English and Spanish.
 ## Prerequisites
 
 A modern browser with WebGL. No build step and no dependency to install:
-Three.js 0.170.0 and the fonts are loaded from CDNs.
+Three.js 0.170.0 is loaded from a CDN; the fonts are served from `fonts/`.
 
 ## Usage
 
