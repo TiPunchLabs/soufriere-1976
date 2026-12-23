@@ -23,7 +23,7 @@ divergent, les deux valeurs sont affichées. Disponible en français, en anglais
 ## Prérequis
 
 Un navigateur récent avec WebGL. Aucune étape de build et aucune dépendance à installer :
-Three.js 0.170.0 et les polices sont chargés depuis des CDN.
+Three.js 0.170.0 est chargé depuis un CDN ; les polices sont servies depuis `fonts/`.
 
 ## Utilisation
 
