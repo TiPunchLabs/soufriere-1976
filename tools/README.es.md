@@ -43,6 +43,12 @@ y `data/geo.<hash>.bin` (los blobs gzip, byte a byte). La página precarga ambos
 incluidos: son anteriores a esta separación. Para cambiar los datos, regenerar ambos archivos y
 después actualizar los dos nombres en la página (`DATA_URL` y los dos enlaces `preload`).
 
+`data/meteo.<hash>.json` contiene la meteorología de la crisis (noviembre de 1975 a junio de 1977), escrita por
+`python3 tools/prep_meteo.py <carpeta-de-entrada>`: observaciones y pluviómetros de Météo-France, viento,
+lluvia, nubes y olas de ERA5 (a través de Open-Meteo), todo en hora local. La cabecera del script enumera los
+archivos de entrada. Tras una nueva ejecución, actualizar el nombre del archivo en la página (enlace `preload`
+y línea `METEO`).
+
 ## Glosario (« Lexique »)
 
 `glossary.json` es la fuente única del glosario (referencia FR, EN/ES, formas de coincidencia,

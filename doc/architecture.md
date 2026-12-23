@@ -34,6 +34,14 @@ byte ranges of `data/geo.<hash>.bin` (`tools/split_data.py`). `i18n` stays embed
 | `osm`, `roads` | Places, vents, rivers, roads | OpenStreetMap |
 | `i18n` (in the page) | EN / ES dictionaries keyed on French strings | — |
 
+The weather file `data/meteo.<hash>.json` is separate and optional: if it fails to load, the scene keeps
+a neutral weather and hides the "Weather" button. It holds 3-hourly columns (`h`, one byte per value,
+base64, 255 = missing) and daily values (`d`), read by `meteoAt`, a pure function of the date.
+`updateWeather` eases the displayed state `WX` towards it and feeds the uniforms of sky, clouds, sea,
+ground and rain. `WXOBS` lists the observations of the time, which win over the data; `plumeDir` uses the
+ERA5 wind only for plumes whose direction no source gives (`ASH_WITNESS` lists those blown west by a source).
+The arrival view and `?bare` keep the neutral look (`WX.on` = 0).
+
 ## Rendering tiers (3D page)
 
 Touch screens of phone or small-tablet size (`pointer: coarse`, shorter screen side ≤ 900 px) get the

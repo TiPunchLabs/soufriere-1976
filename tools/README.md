@@ -43,6 +43,11 @@ and `_headers` serves `/data/*` as immutable. The page passes above read the emb
 they predate this split. To change the data, regenerate both files, then update the two names
 in the page (`DATA_URL` and the two `preload` links).
 
+`data/meteo.<hash>.json` holds the weather of the crisis (November 1975 to June 1977), written by
+`python3 tools/prep_meteo.py <input-dir>`: Météo-France observations and rain gauges, ERA5 wind, rain,
+cloud and waves (through Open-Meteo), all on local time. Its header lists the input files. After a
+new run, update the file name in the page (the `preload` link and the `METEO` line).
+
 ## Glossary (« Lexique »)
 
 `glossary.json` is the single source of the glossary (FR reference, EN/ES, match forms, sources).

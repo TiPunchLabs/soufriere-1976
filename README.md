@@ -46,6 +46,7 @@ Deep links into the 3D page:
 ## Data sources
 
 IGN (RGE ALTI, BD TOPO, ADMIN EXPRESS), EMODnet Bathymetry, INSEE census,
+Météo-France observations, ERA5 reanalysis (Copernicus, through Open-Meteo),
 OpenStreetMap, OVSG-IPGP chronology, Smithsonian SEAN bulletins, J. de Vanssay
 (1979). The full list, with approximations and missing data, is in the
 "Sources" dialog of the 3D page and in [`doc/architecture.md`](doc/architecture.md).
