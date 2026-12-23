@@ -44,6 +44,12 @@ blocs embarqués : elles sont antérieures à cette séparation. Pour modifier l
 les deux fichiers, puis mettre à jour les deux noms dans la page (`DATA_URL` et les deux liens
 `preload`).
 
+`data/meteo.<hash>.json` contient la météo de la crise (novembre 1975 à juin 1977), écrite par
+`python3 tools/prep_meteo.py <dossier-entrées>` : observations et pluviomètres de Météo-France, vent, pluie,
+nuages et vagues d'ERA5 (via Open-Meteo), le tout en heure locale. L'en-tête du script liste les fichiers
+d'entrée. Après une nouvelle exécution, mettre à jour le nom du fichier dans la page (lien `preload` et
+ligne `METEO`).
+
 ## Glossaire (« Lexique »)
 
 `glossary.json` est la source unique du glossaire (référence FR, EN/ES, formes de correspondance,

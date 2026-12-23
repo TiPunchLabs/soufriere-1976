@@ -36,6 +36,15 @@ incluido en la página.
 | `osm`, `roads` | Lugares, bocas, ríos, carreteras | OpenStreetMap |
 | `i18n` (en la página) | Diccionarios EN / ES indexados por las cadenas en francés | — |
 
+El archivo meteorológico `data/meteo.<hash>.json` es independiente y opcional: si no se carga, la escena
+conserva un tiempo neutro y oculta el botón «Tiempo». Contiene columnas cada 3 horas (`h`, un byte por valor,
+base64, 255 = ausente) y valores diarios (`d`), leídos por `meteoAt`, función pura de la fecha.
+`updateWeather` lleva suavemente el estado mostrado `WX` hacia ese valor y alimenta los uniforms del cielo,
+las nubes, el mar, el suelo y la lluvia. `WXOBS` enumera las observaciones de la época, que prevalecen sobre
+los datos; `plumeDir` solo usa el viento ERA5 para los penachos cuya dirección no da ninguna fuente
+(`ASH_WITNESS` enumera los que una fuente dice empujados hacia el oeste). La vista de llegada y `?bare`
+conservan el aspecto neutro (`WX.on` = 0).
+
 ## Niveles de renderizado (página 3D)
 
 Las pantallas táctiles del tamaño de un teléfono o de una tableta pequeña (`pointer: coarse`, lado

@@ -27,6 +27,7 @@ Run the `tools/` scripts from the repository root: they read and write relative 
 | 3D scene, captions, sources | `soufriere-1976.html` | its `glossary` and `lexique-js` blocks (embedded copies) |
 | Glossary | `tools/glossary.json`, `tools/lexique.js` | |
 | Geographic data | nothing by hand | `data/geo.<hash>.*` (fingerprinted, cached as immutable) |
+| Weather data | `tools/prep_meteo.py` | `data/meteo.<hash>.json` (generated) |
 
 The `tools/patch_*.py` and `split_data.py` passes are history, not a build: do not rerun them.
 
